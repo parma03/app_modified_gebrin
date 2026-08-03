@@ -5,7 +5,7 @@ $breadcrumbs = ['Transaksi', 'Penggajian'];
 
 function rpG(float $v): string
 {
-    return 'Rp ' . number_format($v, 0, ',', '.');
+    return 'Rp ' . number_format($v, 2, ',', '.');
 }
 
 // Helper untuk format nominal compact (M, B, T)
@@ -332,7 +332,7 @@ $totalPotongan = array_sum(array_map(fn($p) => $p->getPotonganAbsensi() + $p->ge
                             <div class="input-group">
                                 <span class="input-group-text">Rp</span>
                                 <input type="number" name="tunjangan" id="editTunjangan" class="form-control"
-                                    min="0" step="1000" oninput="hitungTotalEdit()">
+                                    min="0" step="0.01" oninput="hitungTotalEdit()">
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -348,7 +348,7 @@ $totalPotongan = array_sum(array_map(fn($p) => $p->getPotonganAbsensi() + $p->ge
                             <div class="input-group">
                                 <span class="input-group-text">Rp</span>
                                 <input type="number" name="potongan_lain" id="editPotonganLain" class="form-control"
-                                    min="0" step="1000" oninput="hitungTotalEdit()">
+                                    min="0" step="0.01" oninput="hitungTotalEdit()">
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -410,12 +410,15 @@ $totalPotongan = array_sum(array_map(fn($p) => $p->getPotonganAbsensi() + $p->ge
 </div>
 
 <script>
-    const fmt = n => 'Rp ' + Number(n).toLocaleString('id-ID');
+    const fmt = n => 'Rp ' + Number(n).toLocaleString('id-ID', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
 
     function hitungTotalEdit() {
-        const gp = parseFloat(document.getElementById('editGajiPokok').value?.replace(/[^0-9]/g, '') || 0);
+        const gp = parseFloat(document.getElementById('editGajiPokok').dataset.raw || 0);
         const tj = parseFloat(document.getElementById('editTunjangan').value || 0);
-        const pa = parseFloat(document.getElementById('editPotonganAbsensi').value?.replace(/[^0-9]/g, '') || 0);
+        const pa = parseFloat(document.getElementById('editPotonganAbsensi').dataset.raw || 0);
         const pl = parseFloat(document.getElementById('editPotonganLain').value || 0);
         const tot = gp + tj - pa - pl;
         document.getElementById('editTotal').textContent = fmt(Math.max(0, tot));
@@ -438,8 +441,10 @@ $totalPotongan = array_sum(array_map(fn($p) => $p->getPotonganAbsensi() + $p->ge
                 document.getElementById('editId').value = d.id;
                 document.getElementById('editNama').value = d.nama;
                 document.getElementById('editGajiPokok').value = fmt(d.gaji_pokok);
+                document.getElementById('editGajiPokok').dataset.raw = d.gaji_pokok;
                 document.getElementById('editTunjangan').value = d.tunjangan;
                 document.getElementById('editPotonganAbsensi').value = fmt(d.potongan_absensi);
+                document.getElementById('editPotonganAbsensi').dataset.raw = d.potongan_absensi;
                 document.getElementById('editPotonganLain').value = d.potongan_lain;
                 document.getElementById('editStatus').value = d.status;
                 document.getElementById('editKeterangan').value = d.keterangan || '';

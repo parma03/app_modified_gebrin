@@ -7,7 +7,7 @@ $isPriv  = in_array($_SESSION['user']['role'] ?? '', ['admin_tu', 'kepala_sekola
 
 function rpL(float $v): string
 {
-    return 'Rp ' . number_format($v, 0, ',', '.');
+    return 'Rp ' . number_format($v, 2, ',', '.');
 }
 
 function bulanLabel(string $ym): string
@@ -249,6 +249,7 @@ ob_start();
         <!-- ── Laporan Absensi Bulanan ── -->
         <?php
         $totalHadir      = array_sum(array_column($laporanAbsensi, 'hadir'));
+        $totalTerlambat  = array_sum(array_column($laporanAbsensi, 'terlambat'));
         $totalIzin       = array_sum(array_column($laporanAbsensi, 'izin'));
         $totalSakit      = array_sum(array_column($laporanAbsensi, 'sakit'));
         $totalAlpha      = array_sum(array_column($laporanAbsensi, 'alpha'));
@@ -257,6 +258,7 @@ ob_start();
         <div class="row g-3 mb-3">
             <?php foreach ([
                 ['text-success', 'check-circle',  'Total Hadir',  $totalHadir],
+                ['text-primary', 'clock-history',  'Total Terlambat', $totalTerlambat],
                 ['text-warning', 'calendar-x',    'Total Izin',   $totalIzin],
                 ['text-info',    'heart-pulse',    'Total Sakit',  $totalSakit],
                 ['text-danger',  'x-circle',       'Total Alpha',  $totalAlpha],
@@ -281,6 +283,7 @@ ob_start();
                             <tr>
                                 <th>#</th><th>Nama</th><th>NIP</th><th>Jabatan</th>
                                 <th class="text-center">Hadir</th>
+                                <th class="text-center">Terlambat</th>
                                 <th class="text-center">Izin</th>
                                 <th class="text-center">Sakit</th>
                                 <th class="text-center">Alpha</th>
@@ -301,10 +304,11 @@ ob_start();
                                         <td class="small text-muted"><?= htmlspecialchars($row['nip'] ?? '-') ?></td>
                                         <td class="small"><?= htmlspecialchars($row['nama_jabatan'] ?? '-') ?></td>
                                         <td class="text-center"><span class="badge bg-success"><?= $row['hadir'] ?? 0 ?></span></td>
+                                        <td class="text-center"><span class="badge bg-primary"><?= $row['terlambat'] ?? 0 ?></span></td>
                                         <td class="text-center"><span class="badge bg-warning text-dark"><?= $row['izin'] ?? 0 ?></span></td>
                                         <td class="text-center"><span class="badge bg-info text-dark"><?= $row['sakit'] ?? 0 ?></span></td>
                                         <td class="text-center"><span class="badge bg-danger"><?= $row['alpha'] ?? 0 ?></span></td>
-                                        <td class="text-center small"><?= ($row['hadir'] ?? 0) + ($row['izin'] ?? 0) + ($row['sakit'] ?? 0) + ($row['alpha'] ?? 0) ?></td>
+                                        <td class="text-center small"><?= ($row['hadir'] ?? 0) + ($row['terlambat'] ?? 0) + ($row['izin'] ?? 0) + ($row['sakit'] ?? 0) + ($row['alpha'] ?? 0) ?></td>
                                         <td class="text-end small <?= $row['total_potongan'] > 0 ? 'text-danger fw-semibold' : 'text-muted' ?>">
                                             <?= $row['total_potongan'] > 0 ? rpL((float)$row['total_potongan']) : '-' ?>
                                         </td>
@@ -317,10 +321,11 @@ ob_start();
                                 <tr>
                                     <td colspan="4" class="text-end">TOTAL</td>
                                     <td class="text-center"><?= $totalHadir ?></td>
+                                    <td class="text-center"><?= $totalTerlambat ?></td>
                                     <td class="text-center"><?= $totalIzin ?></td>
                                     <td class="text-center"><?= $totalSakit ?></td>
                                     <td class="text-center"><?= $totalAlpha ?></td>
-                                    <td class="text-center"><?= $totalHadir + $totalIzin + $totalSakit + $totalAlpha ?></td>
+                                    <td class="text-center"><?= $totalHadir + $totalTerlambat + $totalIzin + $totalSakit + $totalAlpha ?></td>
                                     <td class="text-end text-danger"><?= rpL($totalPotAbsensi) ?></td>
                                 </tr>
                             </tfoot>
@@ -443,7 +448,8 @@ ob_start();
     <?php else: ?>
         <!-- ── Laporan Absensi Tahunan (rekap) ── -->
         <?php
-        $rTotHadir = array_sum(array_column($rekapAbsensiTahunan, 'hadir'));
+        $rTotHadir     = array_sum(array_column($rekapAbsensiTahunan, 'hadir'));
+        $rTotTerlambat = array_sum(array_column($rekapAbsensiTahunan, 'terlambat'));
         $rTotIzin  = array_sum(array_column($rekapAbsensiTahunan, 'izin'));
         $rTotSakit = array_sum(array_column($rekapAbsensiTahunan, 'sakit'));
         $rTotAlpha = array_sum(array_column($rekapAbsensiTahunan, 'alpha'));
@@ -452,6 +458,7 @@ ob_start();
         <div class="row g-3 mb-3">
             <?php foreach ([
                 ['text-success', 'check-circle', 'Total Hadir', $rTotHadir],
+                ['text-primary', 'clock-history', 'Total Terlambat', $rTotTerlambat],
                 ['text-warning', 'calendar-x',   'Total Izin',  $rTotIzin],
                 ['text-info',    'heart-pulse',   'Total Sakit', $rTotSakit],
                 ['text-danger',  'x-circle',      'Total Alpha', $rTotAlpha],
@@ -476,6 +483,7 @@ ob_start();
                             <tr>
                                 <th>#</th><th>Nama</th><th>NIP</th><th>Jabatan</th>
                                 <th class="text-center">Hadir</th>
+                                <th class="text-center">Terlambat</th>
                                 <th class="text-center">Izin</th>
                                 <th class="text-center">Sakit</th>
                                 <th class="text-center">Alpha</th>
@@ -496,10 +504,11 @@ ob_start();
                                         <td class="small text-muted"><?= htmlspecialchars($row['nip'] ?? '-') ?></td>
                                         <td class="small"><?= htmlspecialchars($row['nama_jabatan'] ?? '-') ?></td>
                                         <td class="text-center"><span class="badge bg-success"><?= $row['hadir'] ?? 0 ?></span></td>
+                                        <td class="text-center"><span class="badge bg-primary"><?= $row['terlambat'] ?? 0 ?></span></td>
                                         <td class="text-center"><span class="badge bg-warning text-dark"><?= $row['izin'] ?? 0 ?></span></td>
                                         <td class="text-center"><span class="badge bg-info text-dark"><?= $row['sakit'] ?? 0 ?></span></td>
                                         <td class="text-center"><span class="badge bg-danger"><?= $row['alpha'] ?? 0 ?></span></td>
-                                        <td class="text-center small"><?= ($row['hadir'] ?? 0) + ($row['izin'] ?? 0) + ($row['sakit'] ?? 0) + ($row['alpha'] ?? 0) ?></td>
+                                        <td class="text-center small"><?= ($row['hadir'] ?? 0) + ($row['terlambat'] ?? 0) + ($row['izin'] ?? 0) + ($row['sakit'] ?? 0) + ($row['alpha'] ?? 0) ?></td>
                                         <td class="text-end small <?= $row['total_potongan'] > 0 ? 'text-danger fw-semibold' : 'text-muted' ?>">
                                             <?= $row['total_potongan'] > 0 ? rpL((float)$row['total_potongan']) : '-' ?>
                                         </td>
@@ -512,10 +521,11 @@ ob_start();
                                 <tr>
                                     <td colspan="4" class="text-end">TOTAL</td>
                                     <td class="text-center"><?= $rTotHadir ?></td>
+                                    <td class="text-center"><?= $rTotTerlambat ?></td>
                                     <td class="text-center"><?= $rTotIzin ?></td>
                                     <td class="text-center"><?= $rTotSakit ?></td>
                                     <td class="text-center"><?= $rTotAlpha ?></td>
-                                    <td class="text-center"><?= $rTotHadir + $rTotIzin + $rTotSakit + $rTotAlpha ?></td>
+                                    <td class="text-center"><?= $rTotHadir + $rTotTerlambat + $rTotIzin + $rTotSakit + $rTotAlpha ?></td>
                                     <td class="text-end text-danger"><?= rpL($rTotPot) ?></td>
                                 </tr>
                             </tfoot>

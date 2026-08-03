@@ -5,7 +5,7 @@ $breadcrumbs = ['Master Data', 'Jabatan'];
 
 function rp(float $v): string
 {
-    return 'Rp ' . number_format($v, 0, ',', '.');
+    return 'Rp ' . number_format($v, 2, ',', '.');
 }
 
 ob_start();
@@ -156,7 +156,7 @@ ob_start();
                                 <?php foreach ($golonganList as $g): ?>
                                     <option value="<?= $g->getId() ?>">
                                         <?= htmlspecialchars($g->getKodeGolongan()) ?> - <?= htmlspecialchars($g->getNamaGolongan()) ?>
-                                        (Rp <?= number_format($g->getGajiPokok(), 0, ',', '.') ?>)
+                                        (Rp <?= number_format($g->getGajiPokok(), 2, ',', '.') ?>)
                                     </option>
                                 <?php endforeach; ?>
                             </select>

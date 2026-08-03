@@ -116,6 +116,7 @@ class PenggajianService
         $sql = "SELECT 
                     COUNT(*) as total_hari_kerja,
                     SUM(CASE WHEN status='hadir' THEN 1 ELSE 0 END) as hadir,
+                    SUM(CASE WHEN status='terlambat' THEN 1 ELSE 0 END) as terlambat,
                     SUM(CASE WHEN status='izin' THEN 1 ELSE 0 END) as izin,
                     SUM(CASE WHEN status='sakit' THEN 1 ELSE 0 END) as sakit,
                     SUM(CASE WHEN status='alpha' THEN 1 ELSE 0 END) as alpha,
@@ -130,6 +131,7 @@ class PenggajianService
         $default = [
             'total_hari_kerja' => 0,
             'hadir' => 0,
+            'terlambat' => 0,
             'izin' => 0,
             'sakit' => 0,
             'alpha' => 0,

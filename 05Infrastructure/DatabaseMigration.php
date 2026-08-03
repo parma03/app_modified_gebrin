@@ -126,7 +126,7 @@ class DatabaseMigration
                     `tanggal`       DATE         NOT NULL,
                     `jam_masuk`     TIME,
                     `jam_keluar`    TIME,
-                    `status`        ENUM('hadir','izin','sakit','alpha') NOT NULL DEFAULT 'hadir',
+                    `status`        ENUM('hadir','terlambat','izin','sakit','alpha') NOT NULL DEFAULT 'hadir',
                     `keterangan`    TEXT,
                     `potongan_gaji` DECIMAL(15,2) NOT NULL DEFAULT 0,
                     `is_deleted`    TINYINT(1)   NOT NULL DEFAULT 0,
@@ -160,6 +160,11 @@ class DatabaseMigration
                     FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
                     UNIQUE KEY `unique_penggajian` (`user_id`, `periode`)
                 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            ",
+
+            '006_add_terlambat_status_absensi' => "
+                ALTER TABLE `absensi`
+                MODIFY COLUMN `status` ENUM('hadir','terlambat','izin','sakit','alpha') NOT NULL DEFAULT 'hadir'
             ",
         ];
     }

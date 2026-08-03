@@ -166,7 +166,7 @@ class LaporanController
         $this->setCsvHeaders($filename);
         $out = fopen('php://output', 'w');
         $this->writeBom($out);
-        fputcsv($out, ['No', 'Nama', 'NIP', 'Jabatan', 'Hadir', 'Izin', 'Sakit', 'Alpha', 'Total Hari', 'Total Potongan']);
+        fputcsv($out, ['No', 'Nama', 'NIP', 'Jabatan', 'Hadir', 'Terlambat', 'Izin', 'Sakit', 'Alpha', 'Total Hari', 'Total Potongan']);
         foreach ($data as $i => $row) {
             fputcsv($out, [
                 $i + 1,
@@ -174,10 +174,11 @@ class LaporanController
                 $row['nip']          ?? '-',
                 $row['nama_jabatan'] ?? '-',
                 $row['hadir'],
+                $row['terlambat'] ?? 0,
                 $row['izin'],
                 $row['sakit'],
                 $row['alpha'],
-                ($row['hadir'] ?? 0) + ($row['izin'] ?? 0) + ($row['sakit'] ?? 0) + ($row['alpha'] ?? 0),
+                ($row['hadir'] ?? 0) + ($row['terlambat'] ?? 0) + ($row['izin'] ?? 0) + ($row['sakit'] ?? 0) + ($row['alpha'] ?? 0),
                 $row['total_potongan'],
             ]);
         }
@@ -217,7 +218,7 @@ class LaporanController
         $this->setCsvHeaders("{$label}.csv");
         $out = fopen('php://output', 'w');
         $this->writeBom($out);
-        fputcsv($out, ['No', 'Nama', 'NIP', 'Jabatan', 'Hadir', 'Izin', 'Sakit', 'Alpha', 'Total Hari', 'Total Potongan']);
+        fputcsv($out, ['No', 'Nama', 'NIP', 'Jabatan', 'Hadir', 'Terlambat', 'Izin', 'Sakit', 'Alpha', 'Total Hari', 'Total Potongan']);
         foreach ($data as $i => $row) {
             fputcsv($out, [
                 $i + 1,
@@ -225,10 +226,11 @@ class LaporanController
                 $row['nip']          ?? '-',
                 $row['nama_jabatan'] ?? '-',
                 $row['hadir'],
+                $row['terlambat'] ?? 0,
                 $row['izin'],
                 $row['sakit'],
                 $row['alpha'],
-                ($row['hadir'] ?? 0) + ($row['izin'] ?? 0) + ($row['sakit'] ?? 0) + ($row['alpha'] ?? 0),
+                ($row['hadir'] ?? 0) + ($row['terlambat'] ?? 0) + ($row['izin'] ?? 0) + ($row['sakit'] ?? 0) + ($row['alpha'] ?? 0),
                 $row['total_potongan'],
             ]);
         }

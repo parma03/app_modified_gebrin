@@ -86,6 +86,7 @@ class LaporanService
         return $this->db->fetchAll(
             "SELECT u.id, u.nama, u.nip, u.role, j.nama_jabatan,
                 SUM(CASE WHEN a.status='hadir' THEN 1 ELSE 0 END) AS hadir,
+                SUM(CASE WHEN a.status='terlambat' THEN 1 ELSE 0 END) AS terlambat,
                 SUM(CASE WHEN a.status='izin'  THEN 1 ELSE 0 END) AS izin,
                 SUM(CASE WHEN a.status='sakit' THEN 1 ELSE 0 END) AS sakit,
                 SUM(CASE WHEN a.status='alpha' THEN 1 ELSE 0 END) AS alpha,
@@ -122,6 +123,7 @@ class LaporanService
             "SELECT u.id, u.nama, u.nip, u.role, j.nama_jabatan,
                 DATE_FORMAT(a.tanggal,'%Y-%m')                    AS bulan,
                 SUM(CASE WHEN a.status='hadir' THEN 1 ELSE 0 END) AS hadir,
+                SUM(CASE WHEN a.status='terlambat' THEN 1 ELSE 0 END) AS terlambat,
                 SUM(CASE WHEN a.status='izin'  THEN 1 ELSE 0 END) AS izin,
                 SUM(CASE WHEN a.status='sakit' THEN 1 ELSE 0 END) AS sakit,
                 SUM(CASE WHEN a.status='alpha' THEN 1 ELSE 0 END) AS alpha,
@@ -155,6 +157,7 @@ class LaporanService
         return $this->db->fetchAll(
             "SELECT u.id, u.nama, u.nip, u.role, j.nama_jabatan,
                 SUM(CASE WHEN a.status='hadir' THEN 1 ELSE 0 END) AS hadir,
+                SUM(CASE WHEN a.status='terlambat' THEN 1 ELSE 0 END) AS terlambat,
                 SUM(CASE WHEN a.status='izin'  THEN 1 ELSE 0 END) AS izin,
                 SUM(CASE WHEN a.status='sakit' THEN 1 ELSE 0 END) AS sakit,
                 SUM(CASE WHEN a.status='alpha' THEN 1 ELSE 0 END) AS alpha,

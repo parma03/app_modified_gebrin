@@ -5,14 +5,15 @@ $breadcrumbs = ['Transaksi', 'Absensi'];
 
 function rpA(float $v): string
 {
-    return 'Rp ' . number_format($v, 0, ',', '.');
+    return 'Rp ' . number_format($v, 2, ',', '.');
 }
 
 $statusBadge = [
-    'hadir' => ['bg-success',           'Hadir'],
-    'izin'  => ['bg-warning text-dark', 'Izin'],
-    'sakit' => ['bg-info text-dark',    'Sakit'],
-    'alpha' => ['bg-danger',            'Alpha'],
+    'hadir'     => ['bg-success',           'Hadir'],
+    'terlambat' => ['bg-primary',           'Terlambat'],
+    'izin'      => ['bg-warning text-dark', 'Izin'],
+    'sakit'     => ['bg-info text-dark',    'Sakit'],
+    'alpha'     => ['bg-danger',            'Alpha'],
 ];
 
 $user      = $_SESSION['user'] ?? [];
@@ -88,6 +89,7 @@ ob_start();
                 <select name="status" class="form-select form-select-sm">
                     <option value="">Semua Status</option>
                     <option value="hadir" <?= ($_GET['status'] ?? '') === 'hadir' ? 'selected' : '' ?>>Hadir</option>
+                    <option value="terlambat" <?= ($_GET['status'] ?? '') === 'terlambat' ? 'selected' : '' ?>>Terlambat</option>
                     <option value="izin" <?= ($_GET['status'] ?? '') === 'izin'  ? 'selected' : '' ?>>Izin</option>
                     <option value="sakit" <?= ($_GET['status'] ?? '') === 'sakit' ? 'selected' : '' ?>>Sakit</option>
                     <option value="alpha" <?= ($_GET['status'] ?? '') === 'alpha' ? 'selected' : '' ?>>Alpha</option>
@@ -105,31 +107,38 @@ ob_start();
 
 <!-- SUMMARY CARDS -->
 <?php
-$totalHadir = count(array_filter($list, fn($a) => $a->getStatus() === 'hadir'));
-$totalIzin  = count(array_filter($list, fn($a) => $a->getStatus() === 'izin'));
-$totalSakit = count(array_filter($list, fn($a) => $a->getStatus() === 'sakit'));
-$totalAlpha = count(array_filter($list, fn($a) => $a->getStatus() === 'alpha'));
+$totalHadir     = count(array_filter($list, fn($a) => $a->getStatus() === 'hadir'));
+$totalTerlambat = count(array_filter($list, fn($a) => $a->getStatus() === 'terlambat'));
+$totalIzin      = count(array_filter($list, fn($a) => $a->getStatus() === 'izin'));
+$totalSakit     = count(array_filter($list, fn($a) => $a->getStatus() === 'sakit'));
+$totalAlpha     = count(array_filter($list, fn($a) => $a->getStatus() === 'alpha'));
 ?>
 <div class="row g-3 mb-3">
-    <div class="col-6 col-lg-3">
+    <div class="col-6 col-lg-2">
         <div class="card border-0 shadow-sm text-center py-3">
             <div class="text-success fs-4 fw-bold"><?= $totalHadir ?></div>
             <div class="text-muted small"><i class="bi bi-check-circle me-1"></i>Hadir</div>
         </div>
     </div>
-    <div class="col-6 col-lg-3">
+    <div class="col-6 col-lg-2">
+        <div class="card border-0 shadow-sm text-center py-3">
+            <div class="text-primary fs-4 fw-bold"><?= $totalTerlambat ?></div>
+            <div class="text-muted small"><i class="bi bi-clock-history me-1"></i>Terlambat</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-2">
         <div class="card border-0 shadow-sm text-center py-3">
             <div class="text-warning fs-4 fw-bold"><?= $totalIzin ?></div>
             <div class="text-muted small"><i class="bi bi-calendar-x me-1"></i>Izin</div>
         </div>
     </div>
-    <div class="col-6 col-lg-3">
+    <div class="col-6 col-lg-2">
         <div class="card border-0 shadow-sm text-center py-3">
             <div class="text-info fs-4 fw-bold"><?= $totalSakit ?></div>
             <div class="text-muted small"><i class="bi bi-heart-pulse me-1"></i>Sakit</div>
         </div>
     </div>
-    <div class="col-6 col-lg-3">
+    <div class="col-6 col-lg-2">
         <div class="card border-0 shadow-sm text-center py-3">
             <div class="text-danger fs-4 fw-bold"><?= $totalAlpha ?></div>
             <div class="text-muted small"><i class="bi bi-x-circle me-1"></i>Alpha</div>
@@ -248,6 +257,7 @@ $totalAlpha = count(array_filter($list, fn($a) => $a->getStatus() === 'alpha'));
                             <select name="status" id="editStatus" class="form-select"
                                 onchange="togglePotongan(this,'potonganEdit')">
                                 <option value="hadir">Hadir</option>
+                                <option value="terlambat">Terlambat</option>
                                 <option value="izin">Izin</option>
                                 <option value="sakit">Sakit</option>
                                 <option value="alpha">Alpha</option>
@@ -257,7 +267,7 @@ $totalAlpha = count(array_filter($list, fn($a) => $a->getStatus() === 'alpha'));
                             <label class="form-label fw-semibold">Potongan Gaji</label>
                             <div class="input-group">
                                 <span class="input-group-text">Rp</span>
-                                <input type="number" name="potongan_gaji" id="editPotongan" class="form-control" min="0" step="1000" value="0">
+                                <input type="number" name="potongan_gaji" id="editPotongan" class="form-control" min="0" step="0.01" value="0">
                             </div>
                         </div>
                         <div class="mb-3">
@@ -326,7 +336,7 @@ $totalAlpha = count(array_filter($list, fn($a) => $a->getStatus() === 'alpha'));
 
     function togglePotongan(sel, targetId) {
         const div = document.getElementById(targetId);
-        div.style.display = ['izin', 'sakit', 'alpha'].includes(sel.value) ? '' : 'none';
+        div.style.display = ['terlambat', 'izin', 'sakit', 'alpha'].includes(sel.value) ? '' : 'none';
     }
 
     <?php if ($role === 'admin_tu'): ?>

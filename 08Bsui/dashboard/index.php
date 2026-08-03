@@ -8,7 +8,7 @@ $role = $user['role'] ?? '';
 // Format rupiah
 function rp(float $v): string
 {
-    return 'Rp ' . number_format($v, 0, ',', '.');
+    return 'Rp ' . number_format($v, 2, ',', '.');
 }
 
 ob_start();
@@ -145,7 +145,7 @@ ob_start();
                                             <td><?= date('d/m', strtotime($ab->getTanggal())) ?></td>
                                             <td>
                                                 <?php $s = $ab->getStatus(); ?>
-                                                <span class="badge <?= ['hadir' => 'bg-success', 'izin' => 'bg-info', 'sakit' => 'bg-warning text-dark', 'alpha' => 'bg-danger'][$s] ?? 'bg-secondary' ?>">
+                                                <span class="badge <?= ['hadir' => 'bg-success', 'terlambat' => 'bg-primary', 'izin' => 'bg-info', 'sakit' => 'bg-warning text-dark', 'alpha' => 'bg-danger'][$s] ?? 'bg-secondary' ?>">
                                                     <?= ucfirst($s) ?>
                                                 </span>
                                             </td>

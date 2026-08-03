@@ -66,6 +66,7 @@
                     <!-- Keterangan status warna -->
                     <div class="d-flex gap-3 flex-wrap mb-3 small text-muted">
                         <span><span class="badge bg-success">Hadir</span></span>
+                        <span><span class="badge bg-primary">Terlambat</span></span>
                         <span><span class="badge bg-warning text-dark">Izin</span></span>
                         <span><span class="badge bg-info text-dark">Sakit</span></span>
                         <span><span class="badge bg-danger">Alpha</span></span>
@@ -151,6 +152,7 @@
                                             data-uid="<?= $uid ?>"
                                             disabled>
                                             <option value="hadir" selected>Hadir</option>
+                                            <option value="terlambat">Terlambat</option>
                                             <option value="izin">Izin</option>
                                             <option value="sakit">Sakit</option>
                                             <option value="alpha">Alpha</option>

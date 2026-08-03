@@ -81,6 +81,7 @@ class AbsensiService
             "SELECT
                 COUNT(*) as total_hari,
                 SUM(CASE WHEN status='hadir' THEN 1 ELSE 0 END) as hadir,
+                SUM(CASE WHEN status='terlambat' THEN 1 ELSE 0 END) as terlambat,
                 SUM(CASE WHEN status='izin'  THEN 1 ELSE 0 END) as izin,
                 SUM(CASE WHEN status='sakit' THEN 1 ELSE 0 END) as sakit,
                 SUM(CASE WHEN status='alpha' THEN 1 ELSE 0 END) as alpha,
@@ -89,7 +90,7 @@ class AbsensiService
              WHERE user_id=? AND DATE_FORMAT(tanggal,'%Y-%m')=? AND is_deleted=0",
             [$userId, $periode]
         );
-        return $row ?: ['total_hari' => 0, 'hadir' => 0, 'izin' => 0, 'sakit' => 0, 'alpha' => 0, 'total_potongan' => 0];
+        return $row ?: ['total_hari' => 0, 'hadir' => 0, 'terlambat' => 0, 'izin' => 0, 'sakit' => 0, 'alpha' => 0, 'total_potongan' => 0];
     }
 
     public function save(AbsensiEntity $e): int
@@ -176,6 +177,7 @@ class AbsensiService
         return $this->db->fetchAll(
             "SELECT u.id, u.nama, u.nip, j.nama_jabatan,
                 SUM(CASE WHEN a.status='hadir' THEN 1 ELSE 0 END) as hadir,
+                SUM(CASE WHEN a.status='terlambat' THEN 1 ELSE 0 END) as terlambat,
                 SUM(CASE WHEN a.status='izin'  THEN 1 ELSE 0 END) as izin,
                 SUM(CASE WHEN a.status='sakit' THEN 1 ELSE 0 END) as sakit,
                 SUM(CASE WHEN a.status='alpha' THEN 1 ELSE 0 END) as alpha,

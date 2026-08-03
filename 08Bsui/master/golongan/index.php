@@ -5,7 +5,7 @@ $breadcrumbs = ['Master Data', 'Golongan & Gaji'];
 
 function rp(float $v): string
 {
-    return 'Rp ' . number_format($v, 0, ',', '.');
+    return 'Rp ' . number_format($v, 2, ',', '.');
 }
 
 ob_start();
@@ -133,11 +133,11 @@ ob_start();
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Gaji Pokok (Rp) <span class="text-danger">*</span></label>
-                            <input type="number" name="gaji_pokok" class="form-control" placeholder="0" min="0" step="50000" required>
+                            <input type="number" name="gaji_pokok" class="form-control" placeholder="0" min="0" step="0.01" required>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Tunjangan (Rp)</label>
-                            <input type="number" name="tunjangan" class="form-control" placeholder="0" min="0" step="50000" value="0">
+                            <input type="number" name="tunjangan" class="form-control" placeholder="0" min="0" step="0.01" value="0">
                         </div>
                     </div>
                     <div class="alert alert-info mt-3 small mb-0">
@@ -176,11 +176,11 @@ ob_start();
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Gaji Pokok (Rp) <span class="text-danger">*</span></label>
-                            <input type="number" name="gaji_pokok" id="editGaji" class="form-control" min="0" step="50000" required>
+                            <input type="number" name="gaji_pokok" id="editGaji" class="form-control" min="0" step="0.01" required>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Tunjangan (Rp)</label>
-                            <input type="number" name="tunjangan" id="editTunjangan" class="form-control" min="0" step="50000">
+                            <input type="number" name="tunjangan" id="editTunjangan" class="form-control" min="0" step="0.01">
                         </div>
                     </div>
                 </div>

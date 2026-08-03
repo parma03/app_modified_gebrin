@@ -252,6 +252,7 @@ class PenggajianController
             'summary_absensi' => [
                 'total_hari_kerja' => $attendanceSummary['total_hari_kerja'],
                 'hadir' => $attendanceSummary['hadir'],
+                'terlambat' => $attendanceSummary['terlambat'],
                 'izin' => $attendanceSummary['izin'],
                 'sakit' => $attendanceSummary['sakit'],
                 'alpha' => $attendanceSummary['alpha'],

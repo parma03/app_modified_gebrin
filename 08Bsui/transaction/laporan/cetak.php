@@ -7,7 +7,7 @@
 
 function rpC(float $v): string
 {
-    return 'Rp ' . number_format($v, 0, ',', '.');
+    return 'Rp ' . number_format($v, 2, ',', '.');
 }
 
 function bulanNama(string $ym): string
@@ -249,6 +249,7 @@ $alamatSekolah = defined('APP_SCHOOL_ADDR') ? APP_SCHOOL_ADDR : 'Kabupaten Bungo
 
         <?php else: /* absensi bulanan */
             $tHadir = array_sum(array_column($laporanAbsensi, 'hadir'));
+            $tTerlambat = array_sum(array_column($laporanAbsensi, 'terlambat'));
             $tIzin  = array_sum(array_column($laporanAbsensi, 'izin'));
             $tSakit = array_sum(array_column($laporanAbsensi, 'sakit'));
             $tAlpha = array_sum(array_column($laporanAbsensi, 'alpha'));
@@ -256,6 +257,7 @@ $alamatSekolah = defined('APP_SCHOOL_ADDR') ? APP_SCHOOL_ADDR : 'Kabupaten Bungo
         ?>
             <div class="summary">
                 <div class="summary-card"><div class="val green"><?= $tHadir ?></div><div class="lbl">Total Hadir</div></div>
+                <div class="summary-card"><div class="val"><?= $tTerlambat ?></div><div class="lbl">Total Terlambat</div></div>
                 <div class="summary-card"><div class="val warn"><?= $tIzin ?></div><div class="lbl">Total Izin</div></div>
                 <div class="summary-card"><div class="val blue"><?= $tSakit ?></div><div class="lbl">Total Sakit</div></div>
                 <div class="summary-card"><div class="val red"><?= $tAlpha ?></div><div class="lbl">Total Alpha</div></div>
@@ -266,7 +268,7 @@ $alamatSekolah = defined('APP_SCHOOL_ADDR') ? APP_SCHOOL_ADDR : 'Kabupaten Bungo
                 <thead>
                     <tr>
                         <th>#</th><th>Nama</th><th>NIP</th><th>Jabatan</th>
-                        <th>Hadir</th><th>Izin</th><th>Sakit</th><th>Alpha</th>
+                        <th>Hadir</th><th>Terlambat</th><th>Izin</th><th>Sakit</th><th>Alpha</th>
                         <th>Total Hari</th><th>Potongan</th>
                     </tr>
                 </thead>
@@ -281,10 +283,11 @@ $alamatSekolah = defined('APP_SCHOOL_ADDR') ? APP_SCHOOL_ADDR : 'Kabupaten Bungo
                                 <td class="text-center"><?= htmlspecialchars($row['nip'] ?? '-') ?></td>
                                 <td><?= htmlspecialchars($row['nama_jabatan'] ?? '-') ?></td>
                                 <td class="text-center"><?= $row['hadir'] ?? 0 ?></td>
+                                <td class="text-center"><?= $row['terlambat'] ?? 0 ?></td>
                                 <td class="text-center"><?= $row['izin'] ?? 0 ?></td>
                                 <td class="text-center"><?= $row['sakit'] ?? 0 ?></td>
                                 <td class="text-center"><?= $row['alpha'] ?? 0 ?></td>
-                                <td class="text-center"><?= ($row['hadir'] ?? 0) + ($row['izin'] ?? 0) + ($row['sakit'] ?? 0) + ($row['alpha'] ?? 0) ?></td>
+                                <td class="text-center"><?= ($row['hadir'] ?? 0) + ($row['terlambat'] ?? 0) + ($row['izin'] ?? 0) + ($row['sakit'] ?? 0) + ($row['alpha'] ?? 0) ?></td>
                                 <td class="text-end <?= $row['total_potongan'] > 0 ? 'text-red' : '' ?>">
                                     <?= $row['total_potongan'] > 0 ? rpC((float)$row['total_potongan']) : '-' ?>
                                 </td>
@@ -297,10 +300,11 @@ $alamatSekolah = defined('APP_SCHOOL_ADDR') ? APP_SCHOOL_ADDR : 'Kabupaten Bungo
                         <tr>
                             <td colspan="4" class="text-end">TOTAL</td>
                             <td class="text-center"><?= $tHadir ?></td>
+                            <td class="text-center"><?= $tTerlambat ?></td>
                             <td class="text-center"><?= $tIzin ?></td>
                             <td class="text-center"><?= $tSakit ?></td>
                             <td class="text-center"><?= $tAlpha ?></td>
-                            <td class="text-center"><?= $tHadir + $tIzin + $tSakit + $tAlpha ?></td>
+                            <td class="text-center"><?= $tHadir + $tTerlambat + $tIzin + $tSakit + $tAlpha ?></td>
                             <td class="text-end text-red"><?= rpC($tPot) ?></td>
                         </tr>
                     </tfoot>
@@ -367,6 +371,7 @@ $alamatSekolah = defined('APP_SCHOOL_ADDR') ? APP_SCHOOL_ADDR : 'Kabupaten Bungo
 
         <?php else: /* absensi tahunan */
             $rH = array_sum(array_column($rekapAbsensiTahunan, 'hadir'));
+            $rT = array_sum(array_column($rekapAbsensiTahunan, 'terlambat'));
             $rI = array_sum(array_column($rekapAbsensiTahunan, 'izin'));
             $rS = array_sum(array_column($rekapAbsensiTahunan, 'sakit'));
             $rA = array_sum(array_column($rekapAbsensiTahunan, 'alpha'));
@@ -374,6 +379,7 @@ $alamatSekolah = defined('APP_SCHOOL_ADDR') ? APP_SCHOOL_ADDR : 'Kabupaten Bungo
         ?>
             <div class="summary">
                 <div class="summary-card"><div class="val green"><?= $rH ?></div><div class="lbl">Total Hadir</div></div>
+                <div class="summary-card"><div class="val"><?= $rT ?></div><div class="lbl">Total Terlambat</div></div>
                 <div class="summary-card"><div class="val warn"><?= $rI ?></div><div class="lbl">Total Izin</div></div>
                 <div class="summary-card"><div class="val blue"><?= $rS ?></div><div class="lbl">Total Sakit</div></div>
                 <div class="summary-card"><div class="val red"><?= $rA ?></div><div class="lbl">Total Alpha</div></div>
@@ -384,7 +390,7 @@ $alamatSekolah = defined('APP_SCHOOL_ADDR') ? APP_SCHOOL_ADDR : 'Kabupaten Bungo
                 <thead>
                     <tr>
                         <th>#</th><th>Nama</th><th>NIP</th><th>Jabatan</th>
-                        <th>Hadir</th><th>Izin</th><th>Sakit</th><th>Alpha</th>
+                        <th>Hadir</th><th>Terlambat</th><th>Izin</th><th>Sakit</th><th>Alpha</th>
                         <th>Total Hari</th><th>Total Potongan</th>
                     </tr>
                 </thead>
@@ -399,10 +405,11 @@ $alamatSekolah = defined('APP_SCHOOL_ADDR') ? APP_SCHOOL_ADDR : 'Kabupaten Bungo
                                 <td class="text-center"><?= htmlspecialchars($row['nip'] ?? '-') ?></td>
                                 <td><?= htmlspecialchars($row['nama_jabatan'] ?? '-') ?></td>
                                 <td class="text-center"><?= $row['hadir'] ?? 0 ?></td>
+                                <td class="text-center"><?= $row['terlambat'] ?? 0 ?></td>
                                 <td class="text-center"><?= $row['izin'] ?? 0 ?></td>
                                 <td class="text-center"><?= $row['sakit'] ?? 0 ?></td>
                                 <td class="text-center"><?= $row['alpha'] ?? 0 ?></td>
-                                <td class="text-center"><?= ($row['hadir'] ?? 0) + ($row['izin'] ?? 0) + ($row['sakit'] ?? 0) + ($row['alpha'] ?? 0) ?></td>
+                                <td class="text-center"><?= ($row['hadir'] ?? 0) + ($row['terlambat'] ?? 0) + ($row['izin'] ?? 0) + ($row['sakit'] ?? 0) + ($row['alpha'] ?? 0) ?></td>
                                 <td class="text-end <?= $row['total_potongan'] > 0 ? 'text-red' : '' ?>">
                                     <?= $row['total_potongan'] > 0 ? rpC((float)$row['total_potongan']) : '-' ?>
                                 </td>
@@ -415,10 +422,11 @@ $alamatSekolah = defined('APP_SCHOOL_ADDR') ? APP_SCHOOL_ADDR : 'Kabupaten Bungo
                         <tr>
                             <td colspan="4" class="text-end">TOTAL</td>
                             <td class="text-center"><?= $rH ?></td>
+                            <td class="text-center"><?= $rT ?></td>
                             <td class="text-center"><?= $rI ?></td>
                             <td class="text-center"><?= $rS ?></td>
                             <td class="text-center"><?= $rA ?></td>
-                            <td class="text-center"><?= $rH + $rI + $rS + $rA ?></td>
+                            <td class="text-center"><?= $rH + $rT + $rI + $rS + $rA ?></td>
                             <td class="text-end text-red"><?= rpC($rP) ?></td>
                         </tr>
                     </tfoot>

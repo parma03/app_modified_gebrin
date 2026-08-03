@@ -5,7 +5,7 @@ $breadcrumbs = ['Transaksi', 'Penggajian', 'Slip Gaji'];
 
 function rpG(float $v): string
 {
-    return 'Rp ' . number_format($v, 0, ',', '.');
+    return 'Rp ' . number_format($v, 2, ',', '.');
 }
 
 // Terbilang function

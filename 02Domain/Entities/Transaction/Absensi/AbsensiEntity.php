@@ -12,7 +12,7 @@ class AbsensiEntity extends AuditableEntity
     private string $tanggal       = '';
     private string $jamMasuk      = '';
     private string $jamKeluar     = '';
-    private string $status        = 'hadir'; // hadir | izin | sakit | alpha
+    private string $status        = 'hadir'; // hadir | terlambat | izin | sakit | alpha
     private string $keterangan    = '';
     private float  $potonganGaji  = 0;
 
@@ -106,11 +106,12 @@ class AbsensiEntity extends AuditableEntity
     public function getStatusLabel(): string
     {
         return match ($this->status) {
-            'hadir' => 'Hadir',
-            'izin'  => 'Izin',
-            'sakit' => 'Sakit',
-            'alpha' => 'Alpha/Tidak Hadir',
-            default => $this->status,
+            'hadir'     => 'Hadir',
+            'terlambat' => 'Terlambat',
+            'izin'      => 'Izin',
+            'sakit'     => 'Sakit',
+            'alpha'     => 'Alpha/Tidak Hadir',
+            default     => $this->status,
         };
     }
 
