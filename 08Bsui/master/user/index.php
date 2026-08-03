@@ -227,6 +227,18 @@ ob_start();
                             <label class="form-label">Alamat</label>
                             <textarea name="alamat" class="form-control" rows="2" placeholder="Alamat lengkap"></textarea>
                         </div>
+                        <div class="col-12">
+                            <div class="card card-body bg-light mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="mb-0">Riwayat Pendidikan</h6>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="addPendidikanRow('pendidikanRowsCreate')">
+                                        Tambah Baris
+                                    </button>
+                                </div>
+                                <div id="pendidikanRowsCreate"></div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -314,6 +326,25 @@ ob_start();
                             <label class="form-label">Alamat</label>
                             <textarea name="alamat" id="editAlamat" class="form-control" rows="2"></textarea>
                         </div>
+                        <div class="col-12">
+                            <div class="card card-body bg-light mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="mb-0">Riwayat Pendidikan</h6>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="addPendidikanRow('pendidikanRowsEdit')">
+                                        Tambah Baris
+                                    </button>
+                                </div>
+                                <div id="pendidikanRowsEdit"></div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="card card-body bg-light mb-3">
+                                <div class="mb-3">
+                                    <h6 class="mb-0">Riwayat Jabatan</h6>
+                                </div>
+                                <div id="riwayatJabatanListEdit" class="list-group list-group-flush"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -366,6 +397,8 @@ ob_start();
                 document.getElementById('editGajiPokok').value = d.gaji_pokok ?? 0;
                 document.getElementById('editAlamat').value = d.alamat ?? '';
                 document.getElementById('editIsActive').checked = !!d.is_active;
+                renderPendidikanRows('pendidikanRowsEdit', d.riwayat_pendidikan);
+                renderRiwayatJabatanList('riwayatJabatanListEdit', d.riwayat_jabatan);
                 new bootstrap.Modal(document.getElementById('modalEdit')).show();
             });
     }
@@ -375,6 +408,100 @@ ob_start();
         document.getElementById('deleteNama').textContent = nama;
         new bootstrap.Modal(document.getElementById('modalDelete')).show();
     }
+
+    function addPendidikanRow(containerId, item = {}) {
+        const container = document.getElementById(containerId);
+        const row = document.createElement('div');
+        row.className = 'row g-2 mb-2 align-items-end pendidikan-row';
+        row.innerHTML = `
+            <div class="col-md-2">
+                <label class="form-label small mb-1">Jenjang</label>
+                <input type="text" name="pendidikan_jenjang[]" class="form-control form-control-sm" value="${JSON.stringify(item.jenjang || '').slice(1,-1)}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small mb-1">Institusi</label>
+                <input type="text" name="pendidikan_nama_institusi[]" class="form-control form-control-sm" value="${JSON.stringify(item.nama_institusi || '').slice(1,-1)}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small mb-1">Jurusan</label>
+                <input type="text" name="pendidikan_jurusan[]" class="form-control form-control-sm" value="${JSON.stringify(item.jurusan || '').slice(1,-1)}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small mb-1">Tahun Lulus</label>
+                <input type="text" name="pendidikan_tahun_lulus[]" class="form-control form-control-sm" value="${JSON.stringify(item.tahun_lulus || '').slice(1,-1)}">
+            </div>
+            <div class="col-md-1">
+                <label class="form-label small mb-1">Keterangan</label>
+                <input type="text" name="pendidikan_keterangan[]" class="form-control form-control-sm" value="${JSON.stringify(item.keterangan || '').slice(1,-1)}">
+            </div>
+            <div class="col-md-1 text-end">
+                <button type="button" class="btn btn-outline-danger btn-sm" onclick="this.closest('.row').remove()">×</button>
+            </div>
+        `;
+        container.appendChild(row);
+    }
+
+    function renderPendidikanRows(containerId, entries) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        if (!Array.isArray(entries) || entries.length === 0) {
+            addPendidikanRow(containerId);
+            return;
+        }
+        entries.forEach(entry => addPendidikanRow(containerId, entry));
+    }
+
+    function renderRiwayatJabatanList(containerId, entries) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        if (!Array.isArray(entries) || entries.length === 0) {
+            container.innerHTML = '<div class="text-muted small">Belum ada riwayat jabatan.</div>';
+            return;
+        }
+        entries.forEach(entry => {
+            const item = document.createElement('div');
+            item.className = 'list-group-item py-2';
+            const jabatan = entry.nama_jabatan || '—';
+            const golongan = entry.nama_golongan || '—';
+            const mulai = entry.tanggal_mulai || '-';
+            const selesai = entry.tanggal_selesai || 'Sekarang';
+            const keterangan = entry.keterangan ? `<div class="small text-muted">${entry.keterangan}</div>` : '';
+            item.innerHTML = `
+                <div class="fw-semibold">${jabatan}</div>
+                <div class="small text-muted">Golongan: ${golongan}</div>
+                <div class="small">${mulai} s/d ${selesai}</div>
+                ${keterangan}
+            `;
+            container.appendChild(item);
+        });
+    }
+
+    function renderRiwayatGolonganList(containerId, entries) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        if (!Array.isArray(entries) || entries.length === 0) {
+            container.innerHTML = '<div class="text-muted small">Belum ada riwayat golongan.</div>';
+            return;
+        }
+        entries.forEach(entry => {
+            const item = document.createElement('div');
+            item.className = 'list-group-item py-2';
+            const golongan = entry.nama_golongan || '—';
+            const mulai = entry.tanggal_mulai || '-';
+            const selesai = entry.tanggal_selesai || 'Sekarang';
+            const keterangan = entry.keterangan ? `<div class="small text-muted">${entry.keterangan}</div>` : '';
+            item.innerHTML = `
+                <div class="fw-semibold">${golongan}</div>
+                <div class="small">${mulai} s/d ${selesai}</div>
+                ${keterangan}
+            `;
+            container.appendChild(item);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        addPendidikanRow('pendidikanRowsCreate');
+    });
 </script>
 
 <?php

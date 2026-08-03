@@ -30,6 +30,11 @@ class DependencyInjection
         $files = [
             // Repositories
             BASE_PATH . '/07Client/Master/Golongan/GolonganService.php',
+            BASE_PATH . '/07Client/Master/JenisTunjangan/JenisTunjanganService.php',
+            BASE_PATH . '/07Client/Master/PegawaiTunjangan/PegawaiTunjanganService.php',
+            BASE_PATH . '/07Client/Master/JenisPotongan/JenisPotonganService.php',
+            BASE_PATH . '/07Client/Master/PegawaiPotongan/PegawaiPotonganService.php',
+            BASE_PATH . '/07Client/Master/PegawaiPotongan/PegawaiPotonganService.php',
             BASE_PATH . '/07Client/Master/Jabatan/JabatanService.php',
             BASE_PATH . '/07Client/Master/User/UserService.php',
             BASE_PATH . '/07Client/Transaction/Absensi/AbsensiService.php',
@@ -41,6 +46,16 @@ class DependencyInjection
             BASE_PATH . '/04Application/Master/Golongan/Commands/Delete/DeleteGolonganCommand.php',
             BASE_PATH . '/04Application/Master/Golongan/Queries/GetGolonganByIdQuery.php',
             BASE_PATH . '/04Application/Master/Golongan/Queries/GetGolonganByListQuery.php',
+            BASE_PATH . '/04Application/Master/JenisTunjangan/Queries/GetJenisTunjanganByListQuery.php',
+            BASE_PATH . '/04Application/Master/JenisTunjangan/Queries/GetJenisTunjanganByIdQuery.php',
+            BASE_PATH . '/04Application/Master/JenisTunjangan/Commands/Create/CreateJenisTunjanganCommand.php',
+            BASE_PATH . '/04Application/Master/JenisTunjangan/Commands/Update/UpdateJenisTunjanganCommand.php',
+            BASE_PATH . '/04Application/Master/JenisTunjangan/Commands/Delete/DeleteJenisTunjanganCommand.php',
+            BASE_PATH . '/04Application/Master/PegawaiTunjangan/Queries/GetPegawaiTunjanganByListQuery.php',
+            BASE_PATH . '/04Application/Master/PegawaiTunjangan/Queries/GetPegawaiTunjanganByIdQuery.php',
+            BASE_PATH . '/04Application/Master/PegawaiTunjangan/Commands/Create/CreatePegawaiTunjanganCommand.php',
+            BASE_PATH . '/04Application/Master/PegawaiTunjangan/Commands/Update/UpdatePegawaiTunjanganCommand.php',
+            BASE_PATH . '/04Application/Master/PegawaiTunjangan/Commands/Delete/DeletePegawaiTunjanganCommand.php',
             // Application - Jabatan
             BASE_PATH . '/04Application/Master/Jabatan/Commands/Create/CreateJabatanCommand.php',
             BASE_PATH . '/04Application/Master/Jabatan/Commands/Update/UpdateJabatanCommand.php',
@@ -73,6 +88,10 @@ class DependencyInjection
             BASE_PATH . '/06WebApi/AuthController.php',
             BASE_PATH . '/06WebApi/DashboardController.php',
             BASE_PATH . '/06WebApi/ProfileController.php',
+            BASE_PATH . '/06WebApi/Master/JenisTunjangan/JenisTunjanganController.php',
+            BASE_PATH . '/06WebApi/Master/PegawaiTunjangan/PegawaiTunjanganController.php',
+            BASE_PATH . '/06WebApi/Master/JenisPotongan/JenisPotonganController.php',
+            BASE_PATH . '/06WebApi/Master/PegawaiPotongan/PegawaiPotonganController.php',
             BASE_PATH . '/06WebApi/Master/Golongan/GolonganController.php',
             BASE_PATH . '/06WebApi/Master/Jabatan/JabatanController.php',
             BASE_PATH . '/06WebApi/Master/User/UserController.php',
@@ -87,6 +106,11 @@ class DependencyInjection
 
         // Register bindings
         $this->bind(\Client\Master\Golongan\GolonganService::class,     fn() => new \Client\Master\Golongan\GolonganService($db));
+        $this->bind(\Client\Master\JenisTunjangan\JenisTunjanganService::class, fn() => new \Client\Master\JenisTunjangan\JenisTunjanganService($db));
+        $this->bind(\Client\Master\PegawaiTunjangan\PegawaiTunjanganService::class, fn() => new \Client\Master\PegawaiTunjangan\PegawaiTunjanganService($db));
+        $this->bind(\Client\Master\JenisPotongan\JenisPotonganService::class, fn() => new \Client\Master\JenisPotongan\JenisPotonganService($db));
+        $this->bind(\Client\Master\PegawaiPotongan\PegawaiPotonganService::class, fn() => new \Client\Master\PegawaiPotongan\PegawaiPotonganService($db));
+        $this->bind(\Client\Master\PegawaiPotongan\PegawaiPotonganService::class, fn() => new \Client\Master\PegawaiPotongan\PegawaiPotonganService($db));
         $this->bind(\Client\Master\Jabatan\JabatanService::class,       fn() => new \Client\Master\Jabatan\JabatanService($db));
         $this->bind(\Client\Master\User\UserService::class,             fn() => new \Client\Master\User\UserService($db));
         $this->bind(\Client\Transaction\Absensi\AbsensiService::class,  fn() => new \Client\Transaction\Absensi\AbsensiService($db));
@@ -99,6 +123,20 @@ class DependencyInjection
         $this->bind(\Application\Master\Golongan\Commands\Create\CreateGolonganCommand::class, fn() => new \Application\Master\Golongan\Commands\Create\CreateGolonganCommand($this->make(\Client\Master\Golongan\GolonganService::class)));
         $this->bind(\Application\Master\Golongan\Commands\Update\UpdateGolonganCommand::class, fn() => new \Application\Master\Golongan\Commands\Update\UpdateGolonganCommand($this->make(\Client\Master\Golongan\GolonganService::class)));
         $this->bind(\Application\Master\Golongan\Commands\Delete\DeleteGolonganCommand::class, fn() => new \Application\Master\Golongan\Commands\Delete\DeleteGolonganCommand($this->make(\Client\Master\Golongan\GolonganService::class)));
+
+        // Queries & Commands - JenisTunjangan
+        $this->bind(\Application\Master\JenisTunjangan\Queries\GetJenisTunjanganByListQuery::class, fn() => new \Application\Master\JenisTunjangan\Queries\GetJenisTunjanganByListQuery($this->make(\Client\Master\JenisTunjangan\JenisTunjanganService::class)));
+        $this->bind(\Application\Master\JenisTunjangan\Queries\GetJenisTunjanganByIdQuery::class, fn() => new \Application\Master\JenisTunjangan\Queries\GetJenisTunjanganByIdQuery($this->make(\Client\Master\JenisTunjangan\JenisTunjanganService::class)));
+        $this->bind(\Application\Master\JenisTunjangan\Commands\Create\CreateJenisTunjanganCommand::class, fn() => new \Application\Master\JenisTunjangan\Commands\Create\CreateJenisTunjanganCommand($this->make(\Client\Master\JenisTunjangan\JenisTunjanganService::class)));
+        $this->bind(\Application\Master\JenisTunjangan\Commands\Update\UpdateJenisTunjanganCommand::class, fn() => new \Application\Master\JenisTunjangan\Commands\Update\UpdateJenisTunjanganCommand($this->make(\Client\Master\JenisTunjangan\JenisTunjanganService::class)));
+        $this->bind(\Application\Master\JenisTunjangan\Commands\Delete\DeleteJenisTunjanganCommand::class, fn() => new \Application\Master\JenisTunjangan\Commands\Delete\DeleteJenisTunjanganCommand($this->make(\Client\Master\JenisTunjangan\JenisTunjanganService::class)));
+
+        // Queries & Commands - PegawaiTunjangan
+        $this->bind(\Application\Master\PegawaiTunjangan\Queries\GetPegawaiTunjanganByListQuery::class, fn() => new \Application\Master\PegawaiTunjangan\Queries\GetPegawaiTunjanganByListQuery($this->make(\Client\Master\PegawaiTunjangan\PegawaiTunjanganService::class)));
+        $this->bind(\Application\Master\PegawaiTunjangan\Queries\GetPegawaiTunjanganByIdQuery::class, fn() => new \Application\Master\PegawaiTunjangan\Queries\GetPegawaiTunjanganByIdQuery($this->make(\Client\Master\PegawaiTunjangan\PegawaiTunjanganService::class)));
+        $this->bind(\Application\Master\PegawaiTunjangan\Commands\Create\CreatePegawaiTunjanganCommand::class, fn() => new \Application\Master\PegawaiTunjangan\Commands\Create\CreatePegawaiTunjanganCommand($this->make(\Client\Master\PegawaiTunjangan\PegawaiTunjanganService::class)));
+        $this->bind(\Application\Master\PegawaiTunjangan\Commands\Update\UpdatePegawaiTunjanganCommand::class, fn() => new \Application\Master\PegawaiTunjangan\Commands\Update\UpdatePegawaiTunjanganCommand($this->make(\Client\Master\PegawaiTunjangan\PegawaiTunjanganService::class)));
+        $this->bind(\Application\Master\PegawaiTunjangan\Commands\Delete\DeletePegawaiTunjanganCommand::class, fn() => new \Application\Master\PegawaiTunjangan\Commands\Delete\DeletePegawaiTunjanganCommand($this->make(\Client\Master\PegawaiTunjangan\PegawaiTunjanganService::class)));
 
         // Queries & Commands - Jabatan
         $this->bind(\Application\Master\Jabatan\Queries\GetJabatanByIdQuery::class,   fn() => new \Application\Master\Jabatan\Queries\GetJabatanByIdQuery($this->make(\Client\Master\Jabatan\JabatanService::class)));
@@ -125,8 +163,8 @@ class DependencyInjection
         // Queries & Commands - Penggajian
         $this->bind(\Application\Transaction\Penggajian\Queries\GetPenggajianByIdQuery::class,   fn() => new \Application\Transaction\Penggajian\Queries\GetPenggajianByIdQuery($this->make(\Client\Transaction\Penggajian\PenggajianService::class)));
         $this->bind(\Application\Transaction\Penggajian\Queries\GetPenggajianByListQuery::class, fn() => new \Application\Transaction\Penggajian\Queries\GetPenggajianByListQuery($this->make(\Client\Transaction\Penggajian\PenggajianService::class)));
-        $this->bind(\Application\Transaction\Penggajian\Commands\Create\CreatePenggajianCommand::class, fn() => new \Application\Transaction\Penggajian\Commands\Create\CreatePenggajianCommand($this->make(\Client\Transaction\Penggajian\PenggajianService::class), $this->make(\Client\Transaction\Absensi\AbsensiService::class)));
-        $this->bind(\Application\Transaction\Penggajian\Commands\BulkCreate\BulkCreatePenggajianCommand::class, fn() => new \Application\Transaction\Penggajian\Commands\BulkCreate\BulkCreatePenggajianCommand($this->make(\Client\Transaction\Penggajian\PenggajianService::class), $this->make(\Client\Transaction\Absensi\AbsensiService::class)));
+        $this->bind(\Application\Transaction\Penggajian\Commands\Create\CreatePenggajianCommand::class, fn() => new \Application\Transaction\Penggajian\Commands\Create\CreatePenggajianCommand($this->make(\Client\Transaction\Penggajian\PenggajianService::class), $this->make(\Client\Transaction\Absensi\AbsensiService::class), $this->make(\Client\Master\PegawaiTunjangan\PegawaiTunjanganService::class), $this->make(\Client\Master\PegawaiPotongan\PegawaiPotonganService::class)));
+        $this->bind(\Application\Transaction\Penggajian\Commands\BulkCreate\BulkCreatePenggajianCommand::class, fn() => new \Application\Transaction\Penggajian\Commands\BulkCreate\BulkCreatePenggajianCommand($this->make(\Client\Transaction\Penggajian\PenggajianService::class), $this->make(\Client\Transaction\Absensi\AbsensiService::class), $this->make(\Client\Master\PegawaiTunjangan\PegawaiTunjanganService::class), $this->make(\Client\Master\PegawaiPotongan\PegawaiPotonganService::class)));
         $this->bind(\Application\Transaction\Penggajian\Commands\Update\UpdatePenggajianCommand::class, fn() => new \Application\Transaction\Penggajian\Commands\Update\UpdatePenggajianCommand($this->make(\Client\Transaction\Penggajian\PenggajianService::class)));
         $this->bind(\Application\Transaction\Penggajian\Commands\Delete\DeletePenggajianCommand::class, fn() => new \Application\Transaction\Penggajian\Commands\Delete\DeletePenggajianCommand($this->make(\Client\Transaction\Penggajian\PenggajianService::class)));
 
@@ -137,6 +175,34 @@ class DependencyInjection
         $this->bind(\WebApi\AuthController::class, fn() => new \WebApi\AuthController($this->make(\Client\Master\User\UserService::class)));
         $this->bind(\WebApi\DashboardController::class, fn() => new \WebApi\DashboardController($this->make(\Client\Master\User\UserService::class), $this->make(\Client\Transaction\Absensi\AbsensiService::class), $this->make(\Client\Transaction\Penggajian\PenggajianService::class)));
         $this->bind(\WebApi\ProfileController::class, fn() => new \WebApi\ProfileController($this->make(\Application\Master\User\Commands\Update\UpdateUserCommand::class), $this->make(\Application\Master\User\Queries\GetUserByIdQuery::class)));
+
+        $this->bind(\WebApi\Master\JenisTunjangan\JenisTunjanganController::class, fn() => new \WebApi\Master\JenisTunjangan\JenisTunjanganController(
+            $this->make(\Application\Master\JenisTunjangan\Commands\Create\CreateJenisTunjanganCommand::class),
+            $this->make(\Application\Master\JenisTunjangan\Commands\Update\UpdateJenisTunjanganCommand::class),
+            $this->make(\Application\Master\JenisTunjangan\Commands\Delete\DeleteJenisTunjanganCommand::class),
+            $this->make(\Application\Master\JenisTunjangan\Queries\GetJenisTunjanganByIdQuery::class),
+            $this->make(\Application\Master\JenisTunjangan\Queries\GetJenisTunjanganByListQuery::class),
+        ));
+
+        $this->bind(\WebApi\Master\JenisPotongan\JenisPotonganController::class, fn() => new \WebApi\Master\JenisPotongan\JenisPotonganController(
+            $this->make(\Client\Master\JenisPotongan\JenisPotonganService::class)
+        ));
+
+        $this->bind(\WebApi\Master\PegawaiTunjangan\PegawaiTunjanganController::class, fn() => new \WebApi\Master\PegawaiTunjangan\PegawaiTunjanganController(
+            $this->make(\Application\Master\PegawaiTunjangan\Commands\Create\CreatePegawaiTunjanganCommand::class),
+            $this->make(\Application\Master\PegawaiTunjangan\Commands\Update\UpdatePegawaiTunjanganCommand::class),
+            $this->make(\Application\Master\PegawaiTunjangan\Commands\Delete\DeletePegawaiTunjanganCommand::class),
+            $this->make(\Application\Master\PegawaiTunjangan\Queries\GetPegawaiTunjanganByIdQuery::class),
+            $this->make(\Application\Master\PegawaiTunjangan\Queries\GetPegawaiTunjanganByListQuery::class),
+            $this->make(\Application\Master\JenisTunjangan\Queries\GetJenisTunjanganByListQuery::class),
+            $this->make(\Application\Master\User\Queries\GetUserByListQuery::class),
+        ));
+
+        $this->bind(\WebApi\Master\PegawaiPotongan\PegawaiPotonganController::class, fn() => new \WebApi\Master\PegawaiPotongan\PegawaiPotonganController(
+            $this->make(\Client\Master\PegawaiPotongan\PegawaiPotonganService::class),
+            $this->make(\Client\Master\JenisPotongan\JenisPotonganService::class),
+            $this->make(\Client\Master\User\UserService::class),
+        ));
 
         $this->bind(\WebApi\Master\Golongan\GolonganController::class, fn() => new \WebApi\Master\Golongan\GolonganController(
             $this->make(\Application\Master\Golongan\Commands\Create\CreateGolonganCommand::class),
@@ -161,7 +227,8 @@ class DependencyInjection
             $this->make(\Application\Master\User\Commands\Delete\DeleteUserCommand::class),
             $this->make(\Application\Master\User\Queries\GetUserByIdQuery::class),
             $this->make(\Application\Master\User\Queries\GetUserByListQuery::class),
-            $this->make(\Application\Master\Jabatan\Queries\GetJabatanByListQuery::class)
+            $this->make(\Application\Master\Jabatan\Queries\GetJabatanByListQuery::class),
+            $this->make(\Application\Master\Golongan\Queries\GetGolonganByListQuery::class)
         ));
 
         $this->bind(\WebApi\Transaction\Absensi\AbsensiController::class, fn() => new \WebApi\Transaction\Absensi\AbsensiController(

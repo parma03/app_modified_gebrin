@@ -18,10 +18,13 @@ class UserEntity extends AuditableEntity
     private string  $alamat       = '';
     private string  $role         = '';
     private ?int    $jabatanId    = null;
+    private ?int    $jabatanGolonganId = null;
     private float   $gajiPokok    = 0;
     private string  $jenisKelamin = '';
     private ?string $foto         = null;
     private bool    $isActive     = true;
+    private string  $statusPernikahan = 'belum';
+    private int     $jumlahAnak       = 0;
 
     // Join fields
     private ?string $namaJabatan  = null;
@@ -73,6 +76,10 @@ class UserEntity extends AuditableEntity
     {
         return $this->jenisKelamin;
     }
+    public function getJabatanGolonganId(): ?int
+    {
+        return $this->jabatanGolonganId;
+    }
     public function getFoto(): ?string
     {
         return $this->foto;
@@ -80,6 +87,14 @@ class UserEntity extends AuditableEntity
     public function getIsActive(): bool
     {
         return $this->isActive;
+    }
+    public function getStatusPernikahan(): string
+    {
+        return $this->statusPernikahan;
+    }
+    public function getJumlahAnak(): int
+    {
+        return $this->jumlahAnak;
     }
     public function getNamaJabatan(): ?string
     {
@@ -134,6 +149,10 @@ class UserEntity extends AuditableEntity
     {
         $this->jabatanId = $v;
     }
+    public function setJabatanGolonganId(?int $v): void
+    {
+        $this->jabatanGolonganId = $v;
+    }
     public function setGajiPokok(float $v): void
     {
         $this->gajiPokok = $v;
@@ -149,6 +168,14 @@ class UserEntity extends AuditableEntity
     public function setIsActive(bool $v): void
     {
         $this->isActive = $v;
+    }
+    public function setStatusPernikahan(string $v): void
+    {
+        $this->statusPernikahan = $v;
+    }
+    public function setJumlahAnak(int $v): void
+    {
+        $this->jumlahAnak = $v;
     }
     public function setNamaJabatan(?string $v): void
     {

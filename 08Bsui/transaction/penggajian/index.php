@@ -113,7 +113,7 @@ ob_start();
 $totalGaji    = array_sum(array_map(fn($p) => $p->getTotalGaji(), $list));
 $totalPending = count(array_filter($list, fn($p) => $p->getStatus() === 'pending'));
 $totalDibayar = count(array_filter($list, fn($p) => $p->getStatus() === 'dibayar'));
-$totalPotongan = array_sum(array_map(fn($p) => $p->getPotonganAbsensi() + $p->getPotonganLain(), $list));
+$totalPotongan = array_sum(array_map(fn($p) => $p->getPotonganAbsensi() + $p->getPotonganPegawai() + $p->getPotonganLain(), $list));
 ?>
 <div class="row g-3 mb-4">
     <div class="col-sm-6 col-xl-3">
@@ -205,6 +205,7 @@ $totalPotongan = array_sum(array_map(fn($p) => $p->getPotonganAbsensi() + $p->ge
                         <th class="text-end" style="min-width:110px">Gaji Pokok</th>
                         <th class="text-end" style="min-width:100px">Tunjangan</th>
                         <th class="text-end" style="min-width:100px">Pot. Absensi</th>
+                        <th class="text-end" style="min-width:100px">Pot. Pegawai</th>
                         <th class="text-end" style="min-width:100px">Pot. Lain</th>
                         <th class="text-end" style="min-width:110px">Total Gaji</th>
                         <th style="min-width:90px">Status</th>
@@ -239,6 +240,7 @@ $totalPotongan = array_sum(array_map(fn($p) => $p->getPotonganAbsensi() + $p->ge
                                 <td class="text-end font-monospace small"><?= rpG($p->getGajiPokok()) ?></td>
                                 <td class="text-end text-success font-monospace small"><?= rpG($p->getTunjangan()) ?></td>
                                 <td class="text-end text-danger font-monospace small"><?= rpG($p->getPotonganAbsensi()) ?></td>
+                                <td class="text-end text-danger font-monospace small"><?= rpG($p->getPotonganPegawai()) ?></td>
                                 <td class="text-end text-danger font-monospace small"><?= rpG($p->getPotonganLain()) ?></td>
                                 <td class="text-end fw-bold font-monospace"><?= rpG($p->getTotalGaji()) ?></td>
                                 <td>
@@ -287,6 +289,7 @@ $totalPotongan = array_sum(array_map(fn($p) => $p->getPotonganAbsensi() + $p->ge
                             <td class="text-end font-monospace small"><?= rpG(array_sum(array_map(fn($p) => $p->getGajiPokok(), $list))) ?></td>
                             <td class="text-end text-success font-monospace small"><?= rpG(array_sum(array_map(fn($p) => $p->getTunjangan(), $list))) ?></td>
                             <td class="text-end text-danger font-monospace small"><?= rpG(array_sum(array_map(fn($p) => $p->getPotonganAbsensi(), $list))) ?></td>
+                            <td class="text-end text-danger font-monospace small"><?= rpG(array_sum(array_map(fn($p) => $p->getPotonganPegawai(), $list))) ?></td>
                             <td class="text-end text-danger font-monospace small"><?= rpG(array_sum(array_map(fn($p) => $p->getPotonganLain(), $list))) ?></td>
                             <td class="text-end fw-bold font-monospace"><?= rpG($totalGaji) ?></td>
                             <td colspan="3"></td>
@@ -451,9 +454,53 @@ $totalPotongan = array_sum(array_map(fn($p) => $p->getPotonganAbsensi() + $p->ge
                 document.getElementById('editTanggalBayar').value = d.tanggal_bayar || '';
                 document.getElementById('editInfoAbsensi').innerHTML = `
                     <i class="bi bi-info-circle me-1"></i>
-                    Potongan absensi terintegrasi dari rekap absensi periode ini.
-                    Total potongan: ${fmt(d.potongan_absensi)}
+                    Potongan absensi terintegrasi dari rekap absensi periode ini.<br>
+                    Total potongan (absensi): ${fmt(d.potongan_absensi)}
                 `;
+                // Fetch user-level auto tunjangan/potongan and show suggestions
+                (function showAutoValues() {
+                    try {
+                        const periode = document.querySelector('#modalEdit input[name="periode"]').value || '<?= date('Y-m') ?>';
+                        fetch('<?= base('/transaksi/penggajian/getUserData') ?>?user_id=' + encodeURIComponent(d.user_id) + '&periode=' + encodeURIComponent(periode))
+                            .then(r => r.json())
+                            .then(ud => {
+                                if (!ud) return;
+                                const info = document.getElementById('editInfoAbsensi');
+                                const tunjAuto = ud.tunjangan_auto || 0;
+                                const potAuto = ud.potongan_auto || 0;
+                                const tunjItems = Array.isArray(ud.tunjangan_items) ? ud.tunjangan_items : [];
+                                const potItems = Array.isArray(ud.potongan_items) ? ud.potongan_items : [];
+                                const tunjList = tunjItems.length > 0 ?
+                                    tunjItems.map(item => `
+                                        <div class="small text-success mb-1">• ${item.jenis_tunjangan}: ${fmt(item.nominal)}${item.keterangan ? ` (${item.keterangan})` : ''}</div>`).join('') :
+                                    '<div class="small text-muted">Tidak ada tunjangan pegawai tambahan.</div>';
+                                const potList = potItems.length > 0 ?
+                                    potItems.map(item => `
+                                        <div class="small text-danger mb-1">• ${item.jenis_potongan}: ${fmt(item.nominal)}${item.keterangan ? ` (${item.keterangan})` : ''}</div>`).join('') :
+                                    '<div class="small text-muted">Tidak ada potongan pegawai.</div>';
+                                const more = `
+                                    <div class="mt-2 small text-muted">Auto values: Tunjangan <strong class="text-success">${fmt(tunjAuto)}</strong>, Potongan <strong class="text-danger">${fmt(potAuto)}</strong></div>
+                                    <div class="mt-2"><strong class="small">Tunjangan Pegawai:</strong>${tunjList}</div>
+                                    <div class="mt-2"><strong class="small">Potongan Pegawai:</strong>${potList}</div>
+                                `;
+                                info.innerHTML += more;
+                                // If auto tunjangan exists, show as hint (do not overwrite user input)
+                                const tjInput = document.getElementById('editTunjangan');
+                                if (tunjAuto > 0) {
+                                    const hintId = 'editTunjanganHint';
+                                    let hint = document.getElementById(hintId);
+                                    if (!hint) {
+                                        hint = document.createElement('div');
+                                        hint.id = hintId;
+                                        hint.className = 'small text-success';
+                                        tjInput.parentNode.appendChild(hint);
+                                    }
+                                    hint.textContent = 'Nilai otomatis tersedia: ' + fmt(tunjAuto) + ' (akan dipakai saat penyimpanan jika lebih besar dari 0)';
+                                }
+                            })
+                            .catch(() => {});
+                    } catch (e) {}
+                })();
                 toggleTanggalBayar(document.getElementById('editStatus'));
                 hitungTotalEdit();
                 new bootstrap.Modal(document.getElementById('modalEdit')).show();

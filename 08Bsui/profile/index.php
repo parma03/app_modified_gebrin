@@ -117,6 +117,17 @@ ob_start();
                                     <label class="form-label fw-semibold">Alamat</label>
                                     <textarea name="alamat" class="form-control" rows="3"><?= htmlspecialchars($user->getAlamat() ?? '') ?></textarea>
                                 </div>
+                                <div class="col-12">
+                                    <div class="card card-body bg-light mb-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <h6 class="mb-0">Riwayat Pendidikan</h6>
+                                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="addPendidikanRow()">
+                                                Tambah Baris
+                                            </button>
+                                        </div>
+                                        <div id="pendidikanRows"></div>
+                                    </div>
+                                </div>
                             </div>
                             <div class="mt-3">
                                 <button type="submit" class="btn btn-primary">
@@ -191,6 +202,47 @@ ob_start();
             icon.className = 'bi bi-eye';
         }
     }
+
+    function addPendidikanRow(item = {}) {
+        const container = document.getElementById('pendidikanRows');
+        const row = document.createElement('div');
+        row.className = 'row g-2 mb-2 align-items-end pendidikan-row';
+        row.innerHTML = `
+            <div class="col-md-2">
+                <label class="form-label small mb-1">Jenjang</label>
+                <input type="text" name="pendidikan_jenjang[]" class="form-control form-control-sm" value="${JSON.stringify(item.jenjang || '').slice(1,-1)}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small mb-1">Institusi</label>
+                <input type="text" name="pendidikan_nama_institusi[]" class="form-control form-control-sm" value="${JSON.stringify(item.nama_institusi || '').slice(1,-1)}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small mb-1">Jurusan</label>
+                <input type="text" name="pendidikan_jurusan[]" class="form-control form-control-sm" value="${JSON.stringify(item.jurusan || '').slice(1,-1)}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small mb-1">Tahun Lulus</label>
+                <input type="text" name="pendidikan_tahun_lulus[]" class="form-control form-control-sm" value="${JSON.stringify(item.tahun_lulus || '').slice(1,-1)}">
+            </div>
+            <div class="col-md-1">
+                <label class="form-label small mb-1">Keterangan</label>
+                <input type="text" name="pendidikan_keterangan[]" class="form-control form-control-sm" value="${JSON.stringify(item.keterangan || '').slice(1,-1)}">
+            </div>
+            <div class="col-md-1 text-end">
+                <button type="button" class="btn btn-outline-danger btn-sm" onclick="this.closest('.row').remove()">×</button>
+            </div>
+        `;
+        container.appendChild(row);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const pendidikanRows = <?= json_encode($riwayatPendidikan ?? []) ?>;
+        if (pendidikanRows.length > 0) {
+            pendidikanRows.forEach(item => addPendidikanRow(item));
+        } else {
+            addPendidikanRow();
+        }
+    });
 
     document.getElementById('confirmPass').addEventListener('input', function() {
         const p1 = document.getElementById('newPass').value;

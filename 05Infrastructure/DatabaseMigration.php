@@ -166,6 +166,137 @@ class DatabaseMigration
                 ALTER TABLE `absensi`
                 MODIFY COLUMN `status` ENUM('hadir','terlambat','izin','sakit','alpha') NOT NULL DEFAULT 'hadir'
             ",
+            '007_create_jenis_tunjangan' => "
+                CREATE TABLE IF NOT EXISTS `jenis_tunjangan` (
+                    `id`          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                    `kode`        VARCHAR(50) NOT NULL UNIQUE,
+                    `nama`        VARCHAR(150) NOT NULL,
+                    `is_active`   TINYINT(1) NOT NULL DEFAULT 1,
+                    `created_at`  DATETIME,
+                    `updated_at`  DATETIME,
+                    `created_by`  INT UNSIGNED,
+                    `updated_by`  INT UNSIGNED
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            ",
+
+            '008_create_pegawai_tunjangan' => "
+                CREATE TABLE IF NOT EXISTS `pegawai_tunjangan` (
+                    `id`                   INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                    `user_id`              INT UNSIGNED NOT NULL,
+                    `jenis_tunjangan_id`   INT UNSIGNED NOT NULL,
+                    `nominal`              DECIMAL(15,2) NOT NULL DEFAULT 0,
+                    `keterangan`           TEXT,
+                    `is_deleted`           TINYINT(1) NOT NULL DEFAULT 0,
+                    `created_at`           DATETIME,
+                    `updated_at`           DATETIME,
+                    `created_by`           INT UNSIGNED,
+                    `updated_by`           INT UNSIGNED,
+                    FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
+                    FOREIGN KEY (`jenis_tunjangan_id`) REFERENCES `jenis_tunjangan`(`id`) ON DELETE CASCADE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            ",
+
+            '009_create_jenis_potongan' => "
+                CREATE TABLE IF NOT EXISTS `jenis_potongan` (
+                    `id`          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                    `kode`        VARCHAR(50) NOT NULL UNIQUE,
+                    `nama`        VARCHAR(150) NOT NULL,
+                    `is_active`   TINYINT(1) NOT NULL DEFAULT 1,
+                    `created_at`  DATETIME,
+                    `updated_at`  DATETIME,
+                    `created_by`  INT UNSIGNED,
+                    `updated_by`  INT UNSIGNED
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            ",
+
+            '010_create_pegawai_potongan' => "
+                CREATE TABLE IF NOT EXISTS `pegawai_potongan` (
+                    `id`                   INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                    `user_id`              INT UNSIGNED NOT NULL,
+                    `jenis_potongan_id`    INT UNSIGNED NOT NULL,
+                    `nominal`              DECIMAL(15,2) NOT NULL DEFAULT 0,
+                    `keterangan`           TEXT,
+                    `is_deleted`           TINYINT(1) NOT NULL DEFAULT 0,
+                    `created_at`           DATETIME,
+                    `updated_at`           DATETIME,
+                    `created_by`           INT UNSIGNED,
+                    `updated_by`           INT UNSIGNED,
+                    FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
+                    FOREIGN KEY (`jenis_potongan_id`) REFERENCES `jenis_potongan`(`id`) ON DELETE CASCADE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            ",
+
+            '011_create_pegawai_riwayat_pendidikan' => "
+                CREATE TABLE IF NOT EXISTS `pegawai_riwayat_pendidikan` (
+                    `id`                INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                    `user_id`           INT UNSIGNED NOT NULL,
+                    `jenjang`           VARCHAR(100),
+                    `nama_institusi`    VARCHAR(255),
+                    `jurusan`           VARCHAR(255),
+                    `tahun_lulus`       YEAR,
+                    `keterangan`        TEXT,
+                    `created_at`        DATETIME,
+                    `updated_at`        DATETIME,
+                    FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            ",
+
+            '012_create_pegawai_riwayat_jabatan' => "
+                CREATE TABLE IF NOT EXISTS `pegawai_riwayat_jabatan` (
+                    `id`              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                    `user_id`         INT UNSIGNED NOT NULL,
+                    `jabatan_id`      INT UNSIGNED,
+                    `golongan_id`     INT UNSIGNED,
+                    `tanggal_mulai`   DATE,
+                    `tanggal_selesai` DATE,
+                    `keterangan`      TEXT,
+                    `created_at`      DATETIME,
+                    `updated_at`      DATETIME,
+                    FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
+                    FOREIGN KEY (`jabatan_id`) REFERENCES `jabatan`(`id`) ON DELETE SET NULL,
+                    FOREIGN KEY (`golongan_id`) REFERENCES `golongan`(`id`) ON DELETE SET NULL
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            ",
+
+            '013_create_pegawai_riwayat_golongan' => "
+                CREATE TABLE IF NOT EXISTS `pegawai_riwayat_golongan` (
+                    `id`              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                    `user_id`         INT UNSIGNED NOT NULL,
+                    `golongan_id`     INT UNSIGNED NOT NULL,
+                    `tanggal_mulai`   DATE,
+                    `tanggal_selesai` DATE,
+                    `keterangan`      TEXT,
+                    `created_at`      DATETIME,
+                    `updated_at`      DATETIME,
+                    FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
+                    FOREIGN KEY (`golongan_id`) REFERENCES `golongan`(`id`) ON DELETE CASCADE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            ",
+
+            '014_add_users_family_columns' => "
+                ALTER TABLE `users`
+                ADD COLUMN IF NOT EXISTS `status_pernikahan` ENUM('belum','kawin','cerai') DEFAULT 'belum',
+                ADD COLUMN IF NOT EXISTS `jumlah_anak` INT UNSIGNED DEFAULT 0
+            ",
+
+            '015_add_created_by_to_jenis_potongan_tables' => "
+                ALTER TABLE `jenis_tunjangan`
+                ADD COLUMN IF NOT EXISTS `created_by` INT UNSIGNED,
+                ADD COLUMN IF NOT EXISTS `updated_by` INT UNSIGNED;
+                ALTER TABLE `pegawai_tunjangan`
+                ADD COLUMN IF NOT EXISTS `created_by` INT UNSIGNED,
+                ADD COLUMN IF NOT EXISTS `updated_by` INT UNSIGNED;
+                ALTER TABLE `jenis_potongan`
+                ADD COLUMN IF NOT EXISTS `created_by` INT UNSIGNED,
+                ADD COLUMN IF NOT EXISTS `updated_by` INT UNSIGNED;
+                ALTER TABLE `pegawai_potongan`
+                ADD COLUMN IF NOT EXISTS `created_by` INT UNSIGNED,
+                ADD COLUMN IF NOT EXISTS `updated_by` INT UNSIGNED;
+            ",
+            '016_add_potongan_pegawai_to_penggajian' => "
+                ALTER TABLE `penggajian`
+                ADD COLUMN IF NOT EXISTS `potongan_pegawai` DECIMAL(15,2) NOT NULL DEFAULT 0;
+            ",
         ];
     }
 

@@ -13,6 +13,7 @@ class PenggajianEntity extends AuditableEntity
     private float  $gajiPokok       = 0;
     private float  $tunjangan       = 0;
     private float  $potonganAbsensi = 0; // dari rekap absensi (alpha, izin, sakit, dll)
+    private float  $potonganPegawai = 0; // potongan dari master pegawai_potongan
     private float  $potonganLain    = 0;
     private float  $totalGaji       = 0;
     private string $status          = 'pending'; // pending | dibayar
@@ -47,6 +48,10 @@ class PenggajianEntity extends AuditableEntity
     public function getPotonganAbsensi(): float
     {
         return $this->potonganAbsensi;
+    }
+    public function getPotonganPegawai(): float
+    {
+        return $this->potonganPegawai;
     }
     public function getPotonganLain(): float
     {
@@ -109,6 +114,10 @@ class PenggajianEntity extends AuditableEntity
     {
         $this->potonganAbsensi = $v;
     }
+    public function setPotonganPegawai(float $v): void
+    {
+        $this->potonganPegawai = $v;
+    }
     public function setPotonganLain(float $v): void
     {
         $this->potonganLain = $v;
@@ -148,7 +157,7 @@ class PenggajianEntity extends AuditableEntity
 
     public function kalkulasiTotalGaji(): void
     {
-        $potongan = $this->potonganAbsensi + $this->potonganLain;
+        $potongan = $this->potonganAbsensi + $this->potonganPegawai + $this->potonganLain;
         $this->totalGaji = max(0, $this->gajiPokok + $this->tunjangan - $potongan);
     }
 
@@ -159,7 +168,7 @@ class PenggajianEntity extends AuditableEntity
 
     public function getPotonganTotal(): float
     {
-        return $this->potonganAbsensi + $this->potonganLain;
+        return $this->potonganAbsensi + $this->potonganPegawai + $this->potonganLain;
     }
 
     public static function create(
@@ -168,6 +177,7 @@ class PenggajianEntity extends AuditableEntity
         float  $gajiPokok,
         float  $tunjangan,
         float  $potonganAbsensi,
+        float  $potonganPegawai,
         float  $potonganLain,
         string $keterangan = '',
         ?int   $createdBy  = null
@@ -178,6 +188,7 @@ class PenggajianEntity extends AuditableEntity
         $entity->setGajiPokok($gajiPokok);
         $entity->setTunjangan($tunjangan);
         $entity->setPotonganAbsensi($potonganAbsensi);
+        $entity->setPotonganPegawai($potonganPegawai);
         $entity->setPotonganLain($potonganLain);
         $entity->setKeterangan($keterangan);
         $entity->kalkulasiTotalGaji();
@@ -188,6 +199,7 @@ class PenggajianEntity extends AuditableEntity
     public function update(
         float   $tunjangan,
         float   $potonganAbsensi,
+        float   $potonganPegawai,
         float   $potonganLain,
         float   $totalGaji,
         string  $status,
@@ -197,6 +209,7 @@ class PenggajianEntity extends AuditableEntity
     ): void {
         $this->setTunjangan($tunjangan);
         $this->setPotonganAbsensi($potonganAbsensi);
+        $this->setPotonganPegawai($potonganPegawai);
         $this->setPotonganLain($potonganLain);
         $this->setTotalGaji($totalGaji);
         $this->setStatus($status);

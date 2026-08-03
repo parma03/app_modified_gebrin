@@ -150,6 +150,7 @@
                                             step="0.01"
                                             inputmode="decimal"
                                             disabled>
+                                        <div class="small text-muted mt-1 bulk-auto-info" data-uid="<?= $uid ?>">&nbsp;</div>
                                     </td>
 
                                     <!-- Keterangan -->
@@ -282,6 +283,58 @@
         });
 
         /* ── Event: checkbox individual ───────────────── */
+        const userDataCache = {}; // cache user data by uid
+
+        async function fetchAndShowUserData(uid, periode, row) {
+            if (userDataCache[uid]) {
+                showUserData(uid, userDataCache[uid], row);
+                return;
+            }
+            try {
+                const url = base('/transaksi/penggajian/getUserData') + '?user_id=' + encodeURIComponent(uid) + '&periode=' + encodeURIComponent(periode);
+                const r = await fetch(url);
+                const d = await r.json();
+                userDataCache[uid] = d;
+                showUserData(uid, d, row);
+            } catch (err) {
+                // ignore
+            }
+        }
+
+        function formatRp(n) {
+            return 'Rp ' + Number(n || 0).toLocaleString('id-ID', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function showUserData(uid, d, row) {
+            const info = row.querySelector('.bulk-auto-info');
+            const potInput = row.querySelector('.bulk-potlain');
+            if (!d) {
+                info.innerHTML = '';
+                potInput.placeholder = '0';
+                return;
+            }
+            const tAuto = (d.tunjangan_auto || 0);
+            const pAuto = (d.potongan_auto || 0);
+            const tunjItems = Array.isArray(d.tunjangan_items) ? d.tunjangan_items : [];
+            const potItems = Array.isArray(d.potongan_items) ? d.potongan_items : [];
+            const tunjList = tunjItems.length > 0 ?
+                tunjItems.map(item => `
+                    <div class="small text-success mb-1">• ${item.jenis_tunjangan}: ${formatRp(item.nominal)}${item.keterangan ? ` (${item.keterangan})` : ''}</div>`).join('') :
+                '<div class="small text-muted">Tidak ada tunjangan pegawai tambahan.</div>';
+            const potList = potItems.length > 0 ?
+                potItems.map(item => `
+                    <div class="small text-danger mb-1">• ${item.jenis_potongan}: ${formatRp(item.nominal)}${item.keterangan ? ` (${item.keterangan})` : ''}</div>`).join('') :
+                '<div class="small text-muted">Tidak ada potongan pegawai.</div>';
+            info.innerHTML = `Auto Tunjangan: <strong class="text-success">${formatRp(tAuto)}</strong><br>
+                Auto Potongan: <strong class="text-danger">${formatRp(pAuto)}</strong>
+                <div class="mt-1"><strong class="small">Tunjangan Pegawai:</strong>${tunjList}</div>
+                <div class="mt-1"><strong class="small">Potongan Pegawai:</strong>${potList}</div>`;
+            potInput.placeholder = 'Auto: ' + (pAuto ? formatRp(pAuto) : 'Rp 0,00');
+        }
+
         document.getElementById('tabelBulkGajiBody').addEventListener('change', function(e) {
             if (!e.target.classList.contains('bulk-chk-gaji')) return;
             const row = e.target.closest('tr');
@@ -290,6 +343,14 @@
             const enabledChks = [...document.querySelectorAll('.bulk-chk-gaji:not(:disabled)')];
             chkAll.checked = enabledChks.length > 0 && enabledChks.every(c => c.checked);
             chkAll.indeterminate = enabledChks.some(c => c.checked) && !chkAll.checked;
+
+            // If checked, fetch user data and show auto values; if unchecked, clear info
+            const uid = e.target.dataset.uid;
+            if (e.target.checked) {
+                fetchAndShowUserData(uid, currentPeriode, row);
+            } else {
+                showUserData(uid, null, row);
+            }
         });
 
         /* ── Event: chkAll ────────────────────────────── */

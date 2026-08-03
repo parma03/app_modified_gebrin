@@ -20,6 +20,7 @@ class PenggajianService
         $e->setGajiPokok((float)$row['gaji_pokok']);
         $e->setTunjangan((float)$row['tunjangan']);
         $e->setPotonganAbsensi((float)$row['potongan_absensi']);
+        $e->setPotonganPegawai(isset($row['potongan_pegawai']) ? (float)$row['potongan_pegawai'] : 0.0);
         $e->setPotonganLain((float)$row['potongan_lain']);
         $e->setTotalGaji((float)$row['total_gaji']);
         $e->setStatus($row['status']);
@@ -165,12 +166,13 @@ class PenggajianService
         $e->kalkulasiTotalGaji();
 
         $this->db->execute(
-            "INSERT INTO penggajian (user_id, periode, gaji_pokok, tunjangan, potongan_absensi, potongan_lain, total_gaji, status, keterangan, is_deleted, created_at, updated_at, created_by, updated_by)
-             VALUES (?,?,?,?,?,?,?,'pending',?,0,?,?,?,?)
+            "INSERT INTO penggajian (user_id, periode, gaji_pokok, tunjangan, potongan_absensi, potongan_pegawai, potongan_lain, total_gaji, status, keterangan, is_deleted, created_at, updated_at, created_by, updated_by)
+             VALUES (?,?,?,?,?,?,?,?,'pending',?,0,?,?,?,?)
              ON DUPLICATE KEY UPDATE
                 gaji_pokok      = VALUES(gaji_pokok),
                 tunjangan       = VALUES(tunjangan),
                 potongan_absensi= VALUES(potongan_absensi),
+                potongan_pegawai= VALUES(potongan_pegawai),
                 potongan_lain   = VALUES(potongan_lain),
                 total_gaji      = VALUES(total_gaji),
                 status          = 'pending',
@@ -178,12 +180,14 @@ class PenggajianService
                 is_deleted      = 0,
                 updated_at      = VALUES(updated_at),
                 updated_by      = VALUES(updated_by)",
+
             [
                 $e->getUserId(),
                 $e->getPeriode(),
                 $e->getGajiPokok(),
                 $e->getTunjangan(),
                 $e->getPotonganAbsensi(),
+                $e->getPotonganPegawai(),
                 $e->getPotonganLain(),
                 $e->getTotalGaji(),
                 $e->getKeterangan(),
@@ -209,10 +213,11 @@ class PenggajianService
         $e->kalkulasiTotalGaji();
 
         $this->db->execute(
-            "UPDATE penggajian SET tunjangan=?, potongan_absensi=?, potongan_lain=?, total_gaji=?, status=?, keterangan=?, tanggal_bayar=?, updated_at=?, updated_by=? WHERE id=?",
+            "UPDATE penggajian SET tunjangan=?, potongan_absensi=?, potongan_pegawai=?, potongan_lain=?, total_gaji=?, status=?, keterangan=?, tanggal_bayar=?, updated_at=?, updated_by=? WHERE id=?",
             [
                 $e->getTunjangan(),
                 $e->getPotonganAbsensi(),
+                $e->getPotonganPegawai(),
                 $e->getPotonganLain(),
                 $e->getTotalGaji(),
                 $e->getStatus(),

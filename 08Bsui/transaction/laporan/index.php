@@ -13,10 +13,18 @@ function rpL(float $v): string
 function bulanLabel(string $ym): string
 {
     static $names = [
-        '01' => 'Januari', '02' => 'Februari', '03' => 'Maret',
-        '04' => 'April',   '05' => 'Mei',       '06' => 'Juni',
-        '07' => 'Juli',    '08' => 'Agustus',   '09' => 'September',
-        '10' => 'Oktober', '11' => 'November',  '12' => 'Desember',
+        '01' => 'Januari',
+        '02' => 'Februari',
+        '03' => 'Maret',
+        '04' => 'April',
+        '05' => 'Mei',
+        '06' => 'Juni',
+        '07' => 'Juli',
+        '08' => 'Agustus',
+        '09' => 'September',
+        '10' => 'Oktober',
+        '11' => 'November',
+        '12' => 'Desember',
     ];
     [$y, $m] = explode('-', $ym);
     return ($names[$m] ?? $m) . ' ' . $y;
@@ -43,23 +51,23 @@ ob_start();
     <div class="d-flex gap-2 flex-wrap">
         <!-- Tombol Cetak -->
         <a href="<?= base('/transaksi/laporan/cetak?' . http_build_query(array_filter([
-                    'mode'    => $mode,
-                    'jenis'   => $jenis,
-                    'periode' => $mode === 'bulanan' ? $periode : null,
-                    'tahun'   => $mode === 'tahunan' ? $tahun : null,
-                ]))) ?>"
-           target="_blank"
-           class="btn btn-outline-primary btn-sm">
+                        'mode'    => $mode,
+                        'jenis'   => $jenis,
+                        'periode' => $mode === 'bulanan' ? $periode : null,
+                        'tahun'   => $mode === 'tahunan' ? $tahun : null,
+                    ]))) ?>"
+            target="_blank"
+            class="btn btn-outline-primary btn-sm">
             <i class="bi bi-printer me-1"></i>Cetak
         </a>
         <!-- Tombol Export CSV -->
         <a href="<?= base('/transaksi/laporan/export?' . http_build_query(array_filter([
-                    'mode'    => $mode,
-                    'jenis'   => $jenis,
-                    'periode' => $mode === 'bulanan' ? $periode : null,
-                    'tahun'   => $mode === 'tahunan' ? $tahun : null,
-                ]))) ?>"
-           class="btn btn-success btn-sm">
+                        'mode'    => $mode,
+                        'jenis'   => $jenis,
+                        'periode' => $mode === 'bulanan' ? $periode : null,
+                        'tahun'   => $mode === 'tahunan' ? $tahun : null,
+                    ]))) ?>"
+            class="btn btn-success btn-sm">
             <i class="bi bi-download me-1"></i>Export CSV
         </a>
     </div>
@@ -72,7 +80,7 @@ ob_start();
             <!-- Mode: bulanan / tahunan -->
             <div class="col-auto">
                 <select name="mode" id="filterMode" class="form-select form-select-sm"
-                        onchange="togglePeriodeInput(this.value)">
+                    onchange="togglePeriodeInput(this.value)">
                     <option value="bulanan" <?= $mode === 'bulanan' ? 'selected' : '' ?>>Per Bulan</option>
                     <option value="tahunan" <?= $mode === 'tahunan' ? 'selected' : '' ?>>Per Tahun</option>
                 </select>
@@ -81,7 +89,7 @@ ob_start();
             <!-- Jenis -->
             <div class="col-auto">
                 <select name="jenis" class="form-select form-select-sm">
-                    <option value="gaji"    <?= $jenis === 'gaji'    ? 'selected' : '' ?>>Penggajian</option>
+                    <option value="gaji" <?= $jenis === 'gaji'    ? 'selected' : '' ?>>Penggajian</option>
                     <option value="absensi" <?= $jenis === 'absensi' ? 'selected' : '' ?>>Absensi</option>
                 </select>
             </div>
@@ -89,15 +97,15 @@ ob_start();
             <!-- Input periode (bulanan) -->
             <div class="col-auto" id="inputBulanan" <?= $mode !== 'bulanan' ? 'style="display:none"' : '' ?>>
                 <input type="month" name="periode" class="form-control form-control-sm"
-                       value="<?= htmlspecialchars($periode) ?>">
+                    value="<?= htmlspecialchars($periode) ?>">
             </div>
 
             <!-- Input tahun (tahunan) -->
             <div class="col-auto" id="inputTahunan" <?= $mode !== 'tahunan' ? 'style="display:none"' : '' ?>>
                 <input type="number" name="tahun" class="form-control form-control-sm"
-                       style="width:100px"
-                       min="2000" max="<?= date('Y') + 1 ?>"
-                       value="<?= htmlspecialchars($tahun) ?>">
+                    style="width:100px"
+                    min="2000" max="<?= date('Y') + 1 ?>"
+                    value="<?= htmlspecialchars($tahun) ?>">
             </div>
 
             <div class="col-auto">
@@ -108,10 +116,10 @@ ob_start();
         </form>
 
         <script>
-        function togglePeriodeInput(mode) {
-            document.getElementById('inputBulanan').style.display = (mode === 'bulanan') ? '' : 'none';
-            document.getElementById('inputTahunan').style.display = (mode === 'tahunan') ? '' : 'none';
-        }
+            function togglePeriodeInput(mode) {
+                document.getElementById('inputBulanan').style.display = (mode === 'bulanan') ? '' : 'none';
+                document.getElementById('inputTahunan').style.display = (mode === 'tahunan') ? '' : 'none';
+            }
         </script>
     </div>
 </div>
@@ -125,13 +133,13 @@ ob_start();
     <ul class="nav nav-tabs mb-3">
         <li class="nav-item">
             <a class="nav-link <?= $jenis === 'gaji' ? 'active' : '' ?>"
-               href="?mode=bulanan&jenis=gaji&periode=<?= urlencode($periode) ?>">
+                href="?mode=bulanan&jenis=gaji&periode=<?= urlencode($periode) ?>">
                 <i class="bi bi-cash-coin me-1"></i>Penggajian
             </a>
         </li>
         <li class="nav-item">
             <a class="nav-link <?= $jenis === 'absensi' ? 'active' : '' ?>"
-               href="?mode=bulanan&jenis=absensi&periode=<?= urlencode($periode) ?>">
+                href="?mode=bulanan&jenis=absensi&periode=<?= urlencode($periode) ?>">
                 <i class="bi bi-calendar-check me-1"></i>Absensi
             </a>
         </li>
@@ -143,6 +151,7 @@ ob_start();
         $totalGajiPokok = array_sum(array_column($laporanGaji, 'gaji_pokok'));
         $totalTunjangan = array_sum(array_column($laporanGaji, 'tunjangan'));
         $totalPotonganA = array_sum(array_column($laporanGaji, 'potongan_absensi'));
+        $totalPotonganP = array_sum(array_column($laporanGaji, 'potongan_pegawai'));
         $totalPotonganL = array_sum(array_column($laporanGaji, 'potongan_lain'));
         $totalGaji      = array_sum(array_column($laporanGaji, 'total_gaji'));
         $totalDibayar   = count(array_filter($laporanGaji, fn($r) => $r['status'] === 'dibayar'));
@@ -193,6 +202,7 @@ ob_start();
                                 <th class="text-end">Gaji Pokok</th>
                                 <th class="text-end">Tunjangan</th>
                                 <th class="text-end">Pot. Absensi</th>
+                                <th class="text-end">Pot. Pegawai</th>
                                 <th class="text-end">Pot. Lain</th>
                                 <th class="text-end">Total</th>
                                 <th>Status</th>
@@ -200,9 +210,11 @@ ob_start();
                         </thead>
                         <tbody>
                             <?php if (empty($laporanGaji)): ?>
-                                <tr><td colspan="11" class="text-center py-5 text-muted">
-                                    <i class="bi bi-inbox fs-2 d-block mb-2"></i>Tidak ada data
-                                </td></tr>
+                                <tr>
+                                    <td colspan="11" class="text-center py-5 text-muted">
+                                        <i class="bi bi-inbox fs-2 d-block mb-2"></i>Tidak ada data
+                                    </td>
+                                </tr>
                             <?php else: ?>
                                 <?php foreach ($laporanGaji as $i => $row): ?>
                                     <tr>
@@ -214,6 +226,7 @@ ob_start();
                                         <td class="text-end small"><?= rpL((float)$row['gaji_pokok']) ?></td>
                                         <td class="text-end small text-success"><?= rpL((float)$row['tunjangan']) ?></td>
                                         <td class="text-end small text-danger"><?= rpL((float)$row['potongan_absensi']) ?></td>
+                                        <td class="text-end small text-danger"><?= rpL((float)($row['potongan_pegawai'] ?? 0)) ?></td>
                                         <td class="text-end small text-danger"><?= rpL((float)$row['potongan_lain']) ?></td>
                                         <td class="text-end fw-bold small"><?= rpL((float)$row['total_gaji']) ?></td>
                                         <td>
@@ -234,6 +247,7 @@ ob_start();
                                     <td class="text-end small"><?= rpL($totalGajiPokok) ?></td>
                                     <td class="text-end small text-success"><?= rpL($totalTunjangan) ?></td>
                                     <td class="text-end small text-danger"><?= rpL($totalPotonganA) ?></td>
+                                    <td class="text-end small text-danger"><?= rpL($totalPotonganP) ?></td>
                                     <td class="text-end small text-danger"><?= rpL($totalPotonganL) ?></td>
                                     <td class="text-end"><?= rpL($totalGaji) ?></td>
                                     <td></td>
@@ -256,13 +270,15 @@ ob_start();
         $totalPotAbsensi = array_sum(array_column($laporanAbsensi, 'total_potongan'));
         ?>
         <div class="row g-3 mb-3">
-            <?php foreach ([
-                ['text-success', 'check-circle',  'Total Hadir',  $totalHadir],
-                ['text-primary', 'clock-history',  'Total Terlambat', $totalTerlambat],
-                ['text-warning', 'calendar-x',    'Total Izin',   $totalIzin],
-                ['text-info',    'heart-pulse',    'Total Sakit',  $totalSakit],
-                ['text-danger',  'x-circle',       'Total Alpha',  $totalAlpha],
-            ] as [$cls, $icon, $label, $val]): ?>
+            <?php foreach (
+                [
+                    ['text-success', 'check-circle',  'Total Hadir',  $totalHadir],
+                    ['text-primary', 'clock-history',  'Total Terlambat', $totalTerlambat],
+                    ['text-warning', 'calendar-x',    'Total Izin',   $totalIzin],
+                    ['text-info',    'heart-pulse',    'Total Sakit',  $totalSakit],
+                    ['text-danger',  'x-circle',       'Total Alpha',  $totalAlpha],
+                ] as [$cls, $icon, $label, $val]
+            ): ?>
                 <div class="col-6 col-md-3">
                     <div class="card border-0 shadow-sm text-center py-3">
                         <div class="<?= $cls ?> fw-bold fs-5"><?= $val ?></div>
@@ -281,7 +297,10 @@ ob_start();
                     <table class="table table-hover align-middle mb-0">
                         <thead class="table-light">
                             <tr>
-                                <th>#</th><th>Nama</th><th>NIP</th><th>Jabatan</th>
+                                <th>#</th>
+                                <th>Nama</th>
+                                <th>NIP</th>
+                                <th>Jabatan</th>
                                 <th class="text-center">Hadir</th>
                                 <th class="text-center">Terlambat</th>
                                 <th class="text-center">Izin</th>
@@ -293,9 +312,11 @@ ob_start();
                         </thead>
                         <tbody>
                             <?php if (empty($laporanAbsensi)): ?>
-                                <tr><td colspan="10" class="text-center py-5 text-muted">
-                                    <i class="bi bi-inbox fs-2 d-block mb-2"></i>Tidak ada data
-                                </td></tr>
+                                <tr>
+                                    <td colspan="10" class="text-center py-5 text-muted">
+                                        <i class="bi bi-inbox fs-2 d-block mb-2"></i>Tidak ada data
+                                    </td>
+                                </tr>
                             <?php else: ?>
                                 <?php foreach ($laporanAbsensi as $i => $row): ?>
                                     <tr>
@@ -343,13 +364,13 @@ ob_start();
     <ul class="nav nav-tabs mb-3">
         <li class="nav-item">
             <a class="nav-link <?= $jenis === 'gaji' ? 'active' : '' ?>"
-               href="?mode=tahunan&jenis=gaji&tahun=<?= urlencode($tahun) ?>">
+                href="?mode=tahunan&jenis=gaji&tahun=<?= urlencode($tahun) ?>">
                 <i class="bi bi-cash-coin me-1"></i>Penggajian
             </a>
         </li>
         <li class="nav-item">
             <a class="nav-link <?= $jenis === 'absensi' ? 'active' : '' ?>"
-               href="?mode=tahunan&jenis=absensi&tahun=<?= urlencode($tahun) ?>">
+                href="?mode=tahunan&jenis=absensi&tahun=<?= urlencode($tahun) ?>">
                 <i class="bi bi-calendar-check me-1"></i>Absensi
             </a>
         </li>
@@ -396,7 +417,10 @@ ob_start();
                     <table class="table table-hover align-middle mb-0">
                         <thead class="table-light">
                             <tr>
-                                <th>#</th><th>Nama</th><th>NIP</th><th>Jabatan</th>
+                                <th>#</th>
+                                <th>Nama</th>
+                                <th>NIP</th>
+                                <th>Jabatan</th>
                                 <th>Periode</th>
                                 <th class="text-end">Gaji Pokok</th>
                                 <th class="text-end">Tunjangan</th>
@@ -407,9 +431,11 @@ ob_start();
                         </thead>
                         <tbody>
                             <?php if (empty($laporanGajiTahunan)): ?>
-                                <tr><td colspan="10" class="text-center py-5 text-muted">
-                                    <i class="bi bi-inbox fs-2 d-block mb-2"></i>Tidak ada data
-                                </td></tr>
+                                <tr>
+                                    <td colspan="10" class="text-center py-5 text-muted">
+                                        <i class="bi bi-inbox fs-2 d-block mb-2"></i>Tidak ada data
+                                    </td>
+                                </tr>
                             <?php else: ?>
                                 <?php foreach ($laporanGajiTahunan as $i => $row): ?>
                                     <tr>
@@ -423,10 +449,11 @@ ob_start();
                                         <td class="text-end small text-danger"><?= rpL((float)($row['potongan_absensi'] + $row['potongan_lain'])) ?></td>
                                         <td class="text-end fw-bold small"><?= rpL((float)$row['total_gaji']) ?></td>
                                         <td><?php if ($row['status'] === 'dibayar'): ?>
-                                            <span class="badge bg-success">Dibayar</span>
-                                        <?php else: ?>
-                                            <span class="badge bg-warning text-dark">Pending</span>
-                                        <?php endif; ?></td>
+                                                <span class="badge bg-success">Dibayar</span>
+                                            <?php else: ?>
+                                                <span class="badge bg-warning text-dark">Pending</span>
+                                            <?php endif; ?>
+                                        </td>
                                     </tr>
                                 <?php endforeach; ?>
                             <?php endif; ?>
@@ -456,13 +483,15 @@ ob_start();
         $rTotPot   = array_sum(array_column($rekapAbsensiTahunan, 'total_potongan'));
         ?>
         <div class="row g-3 mb-3">
-            <?php foreach ([
-                ['text-success', 'check-circle', 'Total Hadir', $rTotHadir],
-                ['text-primary', 'clock-history', 'Total Terlambat', $rTotTerlambat],
-                ['text-warning', 'calendar-x',   'Total Izin',  $rTotIzin],
-                ['text-info',    'heart-pulse',   'Total Sakit', $rTotSakit],
-                ['text-danger',  'x-circle',      'Total Alpha', $rTotAlpha],
-            ] as [$cls, $icon, $label, $val]): ?>
+            <?php foreach (
+                [
+                    ['text-success', 'check-circle', 'Total Hadir', $rTotHadir],
+                    ['text-primary', 'clock-history', 'Total Terlambat', $rTotTerlambat],
+                    ['text-warning', 'calendar-x',   'Total Izin',  $rTotIzin],
+                    ['text-info',    'heart-pulse',   'Total Sakit', $rTotSakit],
+                    ['text-danger',  'x-circle',      'Total Alpha', $rTotAlpha],
+                ] as [$cls, $icon, $label, $val]
+            ): ?>
                 <div class="col-6 col-md-3">
                     <div class="card border-0 shadow-sm text-center py-3">
                         <div class="<?= $cls ?> fw-bold fs-5"><?= $val ?></div>
@@ -481,7 +510,10 @@ ob_start();
                     <table class="table table-hover align-middle mb-0">
                         <thead class="table-light">
                             <tr>
-                                <th>#</th><th>Nama</th><th>NIP</th><th>Jabatan</th>
+                                <th>#</th>
+                                <th>Nama</th>
+                                <th>NIP</th>
+                                <th>Jabatan</th>
                                 <th class="text-center">Hadir</th>
                                 <th class="text-center">Terlambat</th>
                                 <th class="text-center">Izin</th>
@@ -493,9 +525,11 @@ ob_start();
                         </thead>
                         <tbody>
                             <?php if (empty($rekapAbsensiTahunan)): ?>
-                                <tr><td colspan="10" class="text-center py-5 text-muted">
-                                    <i class="bi bi-inbox fs-2 d-block mb-2"></i>Tidak ada data
-                                </td></tr>
+                                <tr>
+                                    <td colspan="10" class="text-center py-5 text-muted">
+                                        <i class="bi bi-inbox fs-2 d-block mb-2"></i>Tidak ada data
+                                    </td>
+                                </tr>
                             <?php else: ?>
                                 <?php foreach ($rekapAbsensiTahunan as $i => $row): ?>
                                     <tr>

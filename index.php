@@ -167,6 +167,34 @@ $routes = [
     'POST:/master/user/delete'        => ['UserController', 'delete'],
     'GET:/master/user/get'            => ['UserController', 'getById'],
 
+    // Jenis Tunjangan
+    'GET:/master/jenis_tunjangan'            => ['JenisTunjanganController', 'index'],
+    'POST:/master/jenis_tunjangan/create'    => ['JenisTunjanganController', 'create'],
+    'POST:/master/jenis_tunjangan/update'    => ['JenisTunjanganController', 'update'],
+    'POST:/master/jenis_tunjangan/delete'    => ['JenisTunjanganController', 'delete'],
+    'GET:/master/jenis_tunjangan/get'        => ['JenisTunjanganController', 'getById'],
+
+    // Pegawai Tunjangan
+    'GET:/master/pegawai_tunjangan'            => ['PegawaiTunjanganController', 'index'],
+    'POST:/master/pegawai_tunjangan/create'    => ['PegawaiTunjanganController', 'create'],
+    'POST:/master/pegawai_tunjangan/update'    => ['PegawaiTunjanganController', 'update'],
+    'POST:/master/pegawai_tunjangan/delete'    => ['PegawaiTunjanganController', 'delete'],
+    'GET:/master/pegawai_tunjangan/get'        => ['PegawaiTunjanganController', 'getById'],
+
+    // Jenis Potongan
+    'GET:/master/jenis_potongan'            => ['JenisPotonganController', 'index'],
+    'POST:/master/jenis_potongan/create'    => ['JenisPotonganController', 'create'],
+    'POST:/master/jenis_potongan/update'    => ['JenisPotonganController', 'update'],
+    'POST:/master/jenis_potongan/delete'    => ['JenisPotonganController', 'delete'],
+    'GET:/master/jenis_potongan/get'        => ['JenisPotonganController', 'getById'],
+
+    // Pegawai Potongan
+    'GET:/master/pegawai_potongan'            => ['PegawaiPotonganController', 'index'],
+    'POST:/master/pegawai_potongan/create'    => ['PegawaiPotonganController', 'create'],
+    'POST:/master/pegawai_potongan/update'    => ['PegawaiPotonganController', 'update'],
+    'POST:/master/pegawai_potongan/delete'    => ['PegawaiPotonganController', 'delete'],
+    'GET:/master/pegawai_potongan/get'        => ['PegawaiPotonganController', 'getById'],
+
     // Absensi
     'GET:/transaksi/absensi'               => ['AbsensiController', 'index'],
     'POST:/transaksi/absensi/create'       => ['AbsensiController', 'create'],
@@ -248,6 +276,10 @@ $controllerMap = [
     'JabatanController'    => \WebApi\Master\Jabatan\JabatanController::class,
     'GolonganController'   => \WebApi\Master\Golongan\GolonganController::class,
     'UserController'       => \WebApi\Master\User\UserController::class,
+    'JenisTunjanganController' => \WebApi\Master\JenisTunjangan\JenisTunjanganController::class,
+    'PegawaiTunjanganController' => \WebApi\Master\PegawaiTunjangan\PegawaiTunjanganController::class,
+    'JenisPotonganController' => \WebApi\Master\JenisPotongan\JenisPotonganController::class,
+    'PegawaiPotonganController' => \WebApi\Master\PegawaiPotongan\PegawaiPotonganController::class,
     'AbsensiController'    => \WebApi\Transaction\Absensi\AbsensiController::class,
     'PenggajianController' => \WebApi\Transaction\Penggajian\PenggajianController::class,
     'LaporanController'    => \WebApi\Transaction\Laporan\LaporanController::class,

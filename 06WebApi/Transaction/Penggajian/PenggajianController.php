@@ -67,6 +67,13 @@ class PenggajianController
         $salaryData = $penggajianService->getUserSalaryData($userId);
         $attendanceSummary = $penggajianService->getAttendanceSummary($userId, $periode);
 
+        // pegawai-specific master totals (tunjangan & potongan)
+        $db = \Infrastructure\AppDbContext::getInstance();
+        $pegawaiTunjanganSvc = new \Client\Master\PegawaiTunjangan\PegawaiTunjanganService($db);
+        $pegawaiPotonganSvc = new \Client\Master\PegawaiPotongan\PegawaiPotonganService($db);
+        $tunjanganAuto = (float) $pegawaiTunjanganSvc->getTotalNominalByUser($userId);
+        $potonganAuto = (float) $pegawaiPotonganSvc->getTotalNominalByUser($userId);
+
         // Check if already exists
         if ($penggajianService->existsByUserPeriode($userId, $periode)) {
             $_SESSION['flash'] = ['type' => 'danger', 'msg' => 'Penggajian untuk pegawai ini pada periode tersebut sudah ada.'];
@@ -195,6 +202,7 @@ class PenggajianController
             'gaji_pokok'     => $p->getGajiPokok(),
             'tunjangan'      => $p->getTunjangan(),
             'potongan_absensi' => $p->getPotonganAbsensi(),
+            'potongan_pegawai' => $p->getPotonganPegawai(),
             'potongan_lain'  => $p->getPotonganLain(),
             'total_gaji'     => $p->getTotalGaji(),
             'status'         => $p->getStatus(),
@@ -232,6 +240,12 @@ class PenggajianController
 
         $salaryData = $penggajianService->getUserSalaryData($userId);
         $attendanceSummary = $penggajianService->getAttendanceSummary($userId, $periode);
+        $pegawaiTunjanganSvc = new \Client\Master\PegawaiTunjangan\PegawaiTunjanganService($db);
+        $pegawaiPotonganSvc = new \Client\Master\PegawaiPotongan\PegawaiPotonganService($db);
+        $tunjanganAuto = (float) $pegawaiTunjanganSvc->getTotalNominalByUser($userId);
+        $potonganAuto = (float) $pegawaiPotonganSvc->getTotalNominalByUser($userId);
+        $tunjanganItems = $pegawaiTunjanganSvc->getByUser($userId);
+        $potonganItems = $pegawaiPotonganSvc->getByUser($userId);
 
         // Default values jika tidak ada data
         if (!$salaryData) {
@@ -248,6 +262,10 @@ class PenggajianController
             'success' => true,
             'gaji_pokok' => $salaryData['gaji_pokok'],
             'tunjangan' => $salaryData['tunjangan'],
+            'tunjangan_auto' => $tunjanganAuto,
+            'tunjangan_items' => $tunjanganItems,
+            'potongan_auto' => $potonganAuto,
+            'potongan_items' => $potonganItems,
             'potongan_absensi' => $attendanceSummary['total_potongan_absensi'],
             'summary_absensi' => [
                 'total_hari_kerja' => $attendanceSummary['total_hari_kerja'],
@@ -280,6 +298,13 @@ class PenggajianController
             require BASE_PATH . '/08Bsui/errors/403.php';
             return;
         }
+
+        $db = \Infrastructure\AppDbContext::getInstance();
+        $pegawaiTunjanganSvc = new \Client\Master\PegawaiTunjangan\PegawaiTunjanganService($db);
+        $pegawaiPotonganSvc = new \Client\Master\PegawaiPotongan\PegawaiPotonganService($db);
+        $tunjanganItems = $pegawaiTunjanganSvc->getByUser($penggajian->getUserId());
+        $potonganItems = $pegawaiPotonganSvc->getByUser($penggajian->getUserId());
+
         require BASE_PATH . '/08Bsui/transaction/penggajian/slip.php';
     }
 

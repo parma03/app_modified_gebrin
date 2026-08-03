@@ -35,12 +35,13 @@ class UserService
         if (isset($row['nama_golongan'])) $e->setNamaGolongan($row['nama_golongan']);
         if (isset($row['tunjangan'])) $e->setTunjangan((float)$row['tunjangan']);
         if (isset($row['kode_golongan'])) $e->setKodeGolongan($row['kode_golongan']);
+        if (isset($row['golongan_id'])) $e->setJabatanGolonganId((int)$row['golongan_id']);
         return $e;
     }
 
     public function getAll(string $search = '', string $role = ''): array
     {
-        $sql = "SELECT u.*, j.nama_jabatan, g.nama_golongan, g.tunjangan, g.kode_golongan
+        $sql = "SELECT u.*, j.nama_jabatan, j.golongan_id, g.nama_golongan, g.tunjangan, g.kode_golongan
                 FROM users u
                 LEFT JOIN jabatan j ON u.jabatan_id = j.id
                 LEFT JOIN golongan g ON j.golongan_id = g.id
@@ -61,7 +62,7 @@ class UserService
     public function getPegawai(): array
     {
         $rows = $this->db->fetchAll(
-            "SELECT u.*, j.nama_jabatan, g.nama_golongan, g.tunjangan, g.kode_golongan
+            "SELECT u.*, j.nama_jabatan, j.golongan_id, g.nama_golongan, g.tunjangan, g.kode_golongan
              FROM users u
              LEFT JOIN jabatan j ON u.jabatan_id = j.id
              LEFT JOIN golongan g ON j.golongan_id = g.id
@@ -74,7 +75,7 @@ class UserService
     public function getById(int $id): ?UserEntity
     {
         $row = $this->db->fetchOne(
-            "SELECT u.*, j.nama_jabatan, g.nama_golongan, g.tunjangan, g.kode_golongan
+            "SELECT u.*, j.nama_jabatan, j.golongan_id, g.nama_golongan, g.tunjangan, g.kode_golongan
              FROM users u
              LEFT JOIN jabatan j ON u.jabatan_id = j.id
              LEFT JOIN golongan g ON j.golongan_id = g.id
@@ -87,7 +88,7 @@ class UserService
     public function getByUsername(string $username): ?UserEntity
     {
         $row = $this->db->fetchOne(
-            "SELECT u.*, j.nama_jabatan, g.nama_golongan, g.tunjangan, g.kode_golongan
+            "SELECT u.*, j.nama_jabatan, j.golongan_id, g.nama_golongan, g.tunjangan, g.kode_golongan
              FROM users u
              LEFT JOIN jabatan j ON u.jabatan_id = j.id
              LEFT JOIN golongan g ON j.golongan_id = g.id

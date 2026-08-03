@@ -144,9 +144,13 @@ function isActive(string $path): string
         }
 
         @media print {
-            .sidebar, .navbar, .no-print {
+
+            .sidebar,
+            .navbar,
+            .no-print {
                 display: none !important;
             }
+
             .main-content {
                 margin: 0;
                 padding: 0;
@@ -157,107 +161,119 @@ function isActive(string $path): string
 
 <body>
 
-<!-- NAVBAR ATAS -->
-<nav class="navbar navbar-dark fixed-top" style="background-color: #003580; padding: 8px 15px;">
-    <div class="d-flex align-items-center">
-        <span class="navbar-brand mb-0">
-            <i class="bi bi-building"></i> SIMPEG - SMAN 7 Bungo
-        </span>
-    </div>
-    <div class="ms-auto text-white" style="font-size: 13px;">
-        Halo, <strong><?= htmlspecialchars($user['nama'] ?? 'User') ?></strong>
-        &nbsp;|&nbsp;
-        <a href="<?= base('/logout') ?>" class="text-white">Keluar</a>
-    </div>
-</nav>
-
-<!-- SIDEBAR KIRI -->
-<div class="sidebar">
-
-    <div class="menu-title">Menu Utama</div>
-    <a href="<?= base('/dashboard') ?>" class="<?= isActive('/dashboard') ?>">
-        &nbsp;<i class="bi bi-house"></i> Dashboard
-    </a>
-
-    <?php if ($role === 'admin_tu'): ?>
-        <div class="menu-title">Master Data</div>
-        <a href="<?= base('/master/user') ?>" class="<?= isActive('/master/user') ?>">
-            &nbsp;<i class="bi bi-people"></i> Data Pegawai
-        </a>
-        <a href="<?= base('/master/jabatan') ?>" class="<?= isActive('/master/jabatan') ?>">
-            &nbsp;<i class="bi bi-briefcase"></i> Jabatan
-        </a>
-        <a href="<?= base('/master/golongan') ?>" class="<?= isActive('/master/golongan') ?>">
-            &nbsp;<i class="bi bi-list-ol"></i> Golongan &amp; Gaji
-        </a>
-    <?php endif; ?>
-
-    <?php if (in_array($role, ['admin_tu', 'kepala_sekolah'])): ?>
-        <div class="menu-title">Transaksi</div>
-        <a href="<?= base('/transaksi/absensi') ?>" class="<?= isActive('/transaksi/absensi') ?>">
-            &nbsp;<i class="bi bi-calendar-check"></i> Absensi
-        </a>
-        <a href="<?= base('/transaksi/penggajian') ?>" class="<?= isActive('/transaksi/penggajian') ?>">
-            &nbsp;<i class="bi bi-cash"></i> Penggajian
-        </a>
-        <a href="<?= base('/transaksi/laporan') ?>" class="<?= isActive('/transaksi/laporan') ?>">
-            &nbsp;<i class="bi bi-file-text"></i> Laporan
-        </a>
-    <?php else: ?>
-        <div class="menu-title">Menu Saya</div>
-        <a href="<?= base('/transaksi/absensi') ?>" class="<?= isActive('/transaksi/absensi') ?>">
-            &nbsp;<i class="bi bi-calendar-check"></i> Absensi Saya
-        </a>
-        <a href="<?= base('/transaksi/penggajian') ?>" class="<?= isActive('/transaksi/penggajian') ?>">
-            &nbsp;<i class="bi bi-cash"></i> Slip Gaji Saya
-        </a>
-        <a href="<?= base('/transaksi/laporan') ?>" class="<?= isActive('/transaksi/laporan') ?>">
-            &nbsp;<i class="bi bi-file-text"></i> Laporan Saya
-        </a>
-    <?php endif; ?>
-
-    <div class="menu-title">Akun</div>
-    <a href="<?= base('/profile') ?>" class="<?= isActive('/profile') ?>">
-        &nbsp;<i class="bi bi-person"></i> Profil Saya
-    </a>
-    <a href="<?= base('/logout') ?>" style="color: #ffaaaa;">
-        &nbsp;<i class="bi bi-box-arrow-right"></i> Keluar
-    </a>
-
-</div>
-
-<!-- KONTEN UTAMA -->
-<div class="main-content">
-
-    <!-- Breadcrumb -->
-    <?php if (!empty($breadcrumbs)): ?>
-    <nav aria-label="breadcrumb" style="margin-bottom: 10px;">
-        <ol class="breadcrumb" style="font-size: 13px; background: none; padding: 0; margin: 0;">
-            <li class="breadcrumb-item"><a href="<?= base('/dashboard') ?>">Home</a></li>
-            <?php foreach ($breadcrumbs as $i => $bc): ?>
-                <?php if ($i < count($breadcrumbs) - 1): ?>
-                    <li class="breadcrumb-item"><a href="#"><?= htmlspecialchars($bc) ?></a></li>
-                <?php else: ?>
-                    <li class="breadcrumb-item active"><?= htmlspecialchars($bc) ?></li>
-                <?php endif; ?>
-            <?php endforeach; ?>
-        </ol>
+    <!-- NAVBAR ATAS -->
+    <nav class="navbar navbar-dark fixed-top" style="background-color: #003580; padding: 8px 15px;">
+        <div class="d-flex align-items-center">
+            <span class="navbar-brand mb-0">
+                <i class="bi bi-building"></i> SIMPEG - SMAN 7 Bungo
+            </span>
+        </div>
+        <div class="ms-auto text-white" style="font-size: 13px;">
+            Halo, <strong><?= htmlspecialchars($user['nama'] ?? 'User') ?></strong>
+            &nbsp;|&nbsp;
+            <a href="<?= base('/logout') ?>" class="text-white">Keluar</a>
+        </div>
     </nav>
-    <?php endif; ?>
 
-    <?= $content ?? '' ?>
+    <!-- SIDEBAR KIRI -->
+    <div class="sidebar">
 
-</div>
+        <div class="menu-title">Menu Utama</div>
+        <a href="<?= base('/dashboard') ?>" class="<?= isActive('/dashboard') ?>">
+            &nbsp;<i class="bi bi-house"></i> Dashboard
+        </a>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    // Auto-dismiss alerts
-    document.querySelectorAll('.alert-auto-dismiss').forEach(function(el) {
-        setTimeout(function() {
-            el.style.display = 'none';
-        }, 4000);
-    });
-</script>
+        <?php if (in_array($role, ['admin_tu', 'admin', 'superadmin'])): ?>
+            <div class="menu-title">Master Data</div>
+            <a href="<?= base('/master/user') ?>" class="<?= isActive('/master/user') ?>">
+                &nbsp;<i class="bi bi-people"></i> Data Pegawai
+            </a>
+            <a href="<?= base('/master/jabatan') ?>" class="<?= isActive('/master/jabatan') ?>">
+                &nbsp;<i class="bi bi-briefcase"></i> Jabatan
+            </a>
+            <a href="<?= base('/master/golongan') ?>" class="<?= isActive('/master/golongan') ?>">
+                &nbsp;<i class="bi bi-list-ol"></i> Golongan &amp; Gaji
+            </a>
+            <a href="<?= base('/master/jenis_tunjangan') ?>" class="<?= isActive('/master/jenis_tunjangan') ?>">
+                &nbsp;<i class="bi bi-award"></i> Jenis Tunjangan
+            </a>
+            <a href="<?= base('/master/pegawai_tunjangan') ?>" class="<?= isActive('/master/pegawai_tunjangan') ?>">
+                &nbsp;<i class="bi bi-people"></i> Tunjangan Pegawai
+            </a>
+            <a href="<?= base('/master/jenis_potongan') ?>" class="<?= isActive('/master/jenis_potongan') ?>">
+                &nbsp;<i class="bi bi-dash-circle"></i> Jenis Potongan
+            </a>
+            <a href="<?= base('/master/pegawai_potongan') ?>" class="<?= isActive('/master/pegawai_potongan') ?>">
+                &nbsp;<i class="bi bi-people-fill"></i> Potongan Pegawai
+            </a>
+        <?php endif; ?>
+
+        <?php if (in_array($role, ['admin_tu', 'kepala_sekolah', 'admin', 'superadmin'])): ?>
+            <div class="menu-title">Transaksi</div>
+            <a href="<?= base('/transaksi/absensi') ?>" class="<?= isActive('/transaksi/absensi') ?>">
+                &nbsp;<i class="bi bi-calendar-check"></i> Absensi
+            </a>
+            <a href="<?= base('/transaksi/penggajian') ?>" class="<?= isActive('/transaksi/penggajian') ?>">
+                &nbsp;<i class="bi bi-cash"></i> Penggajian
+            </a>
+            <a href="<?= base('/transaksi/laporan') ?>" class="<?= isActive('/transaksi/laporan') ?>">
+                &nbsp;<i class="bi bi-file-text"></i> Laporan
+            </a>
+        <?php else: ?>
+            <div class="menu-title">Menu Saya</div>
+            <a href="<?= base('/transaksi/absensi') ?>" class="<?= isActive('/transaksi/absensi') ?>">
+                &nbsp;<i class="bi bi-calendar-check"></i> Absensi Saya
+            </a>
+            <a href="<?= base('/transaksi/penggajian') ?>" class="<?= isActive('/transaksi/penggajian') ?>">
+                &nbsp;<i class="bi bi-cash"></i> Slip Gaji Saya
+            </a>
+            <a href="<?= base('/transaksi/laporan') ?>" class="<?= isActive('/transaksi/laporan') ?>">
+                &nbsp;<i class="bi bi-file-text"></i> Laporan Saya
+            </a>
+        <?php endif; ?>
+
+        <div class="menu-title">Akun</div>
+        <a href="<?= base('/profile') ?>" class="<?= isActive('/profile') ?>">
+            &nbsp;<i class="bi bi-person"></i> Profil Saya
+        </a>
+        <a href="<?= base('/logout') ?>" style="color: #ffaaaa;">
+            &nbsp;<i class="bi bi-box-arrow-right"></i> Keluar
+        </a>
+
+    </div>
+
+    <!-- KONTEN UTAMA -->
+    <div class="main-content">
+
+        <!-- Breadcrumb -->
+        <?php if (!empty($breadcrumbs)): ?>
+            <nav aria-label="breadcrumb" style="margin-bottom: 10px;">
+                <ol class="breadcrumb" style="font-size: 13px; background: none; padding: 0; margin: 0;">
+                    <li class="breadcrumb-item"><a href="<?= base('/dashboard') ?>">Home</a></li>
+                    <?php foreach ($breadcrumbs as $i => $bc): ?>
+                        <?php if ($i < count($breadcrumbs) - 1): ?>
+                            <li class="breadcrumb-item"><a href="#"><?= htmlspecialchars($bc) ?></a></li>
+                        <?php else: ?>
+                            <li class="breadcrumb-item active"><?= htmlspecialchars($bc) ?></li>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                </ol>
+            </nav>
+        <?php endif; ?>
+
+        <?= $content ?? '' ?>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Auto-dismiss alerts
+        document.querySelectorAll('.alert-auto-dismiss').forEach(function(el) {
+            setTimeout(function() {
+                el.style.display = 'none';
+            }, 4000);
+        });
+    </script>
 </body>
 
 </html>

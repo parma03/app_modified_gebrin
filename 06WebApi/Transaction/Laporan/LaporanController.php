@@ -139,8 +139,20 @@ class LaporanController
         $this->setCsvHeaders($filename);
         $out = fopen('php://output', 'w');
         $this->writeBom($out);
-        fputcsv($out, ['No', 'Nama', 'NIP', 'Jabatan', 'Golongan',
-                        'Gaji Pokok', 'Tunjangan', 'Pot. Absensi', 'Pot. Lain', 'Total Gaji', 'Status']);
+        fputcsv($out, [
+            'No',
+            'Nama',
+            'NIP',
+            'Jabatan',
+            'Golongan',
+            'Gaji Pokok',
+            'Tunjangan',
+            'Pot. Absensi',
+            'Pot. Pegawai',
+            'Pot. Lain',
+            'Total Gaji',
+            'Status'
+        ]);
         foreach ($data as $i => $row) {
             fputcsv($out, [
                 $i + 1,
@@ -151,6 +163,7 @@ class LaporanController
                 $row['gaji_pokok'],
                 $row['tunjangan'],
                 $row['potongan_absensi'],
+                $row['potongan_pegawai'] ?? 0,
                 $row['potongan_lain'],
                 $row['total_gaji'],
                 $row['status'] === 'dibayar' ? 'Dibayar' : 'Pending',
@@ -191,8 +204,21 @@ class LaporanController
         $this->setCsvHeaders("{$label}.csv");
         $out = fopen('php://output', 'w');
         $this->writeBom($out);
-        fputcsv($out, ['No', 'Nama', 'NIP', 'Jabatan', 'Golongan', 'Periode',
-                        'Gaji Pokok', 'Tunjangan', 'Pot. Absensi', 'Pot. Lain', 'Total Gaji', 'Status']);
+        fputcsv($out, [
+            'No',
+            'Nama',
+            'NIP',
+            'Jabatan',
+            'Golongan',
+            'Periode',
+            'Gaji Pokok',
+            'Tunjangan',
+            'Pot. Absensi',
+            'Pot. Pegawai',
+            'Pot. Lain',
+            'Total Gaji',
+            'Status'
+        ]);
         foreach ($data as $i => $row) {
             fputcsv($out, [
                 $i + 1,
@@ -204,6 +230,7 @@ class LaporanController
                 $row['gaji_pokok'],
                 $row['tunjangan'],
                 $row['potongan_absensi'],
+                $row['potongan_pegawai'] ?? 0,
                 $row['potongan_lain'],
                 $row['total_gaji'],
                 $row['status'] === 'dibayar' ? 'Dibayar' : 'Pending',

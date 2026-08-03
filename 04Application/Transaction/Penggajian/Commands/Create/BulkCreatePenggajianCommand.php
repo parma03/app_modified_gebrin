@@ -6,6 +6,8 @@ namespace Application\Transaction\Penggajian\Commands\BulkCreate;
 
 use Client\Transaction\Penggajian\PenggajianService;
 use Client\Transaction\Absensi\AbsensiService;
+use Client\Master\PegawaiTunjangan\PegawaiTunjanganService;
+use Client\Master\PegawaiPotongan\PegawaiPotonganService;
 use Domain\Entities\Transaction\Penggajian\PenggajianEntity;
 
 class BulkCreatePenggajianCommand
@@ -13,6 +15,8 @@ class BulkCreatePenggajianCommand
     public function __construct(
         private PenggajianService $service,
         private AbsensiService    $absensiService,
+        private PegawaiTunjanganService $pegawaiTunjanganService,
+        private PegawaiPotonganService $pegawaiPotonganService,
     ) {}
 
     /**
@@ -47,8 +51,11 @@ class BulkCreatePenggajianCommand
                 $attendanceSummary = $this->service->getAttendanceSummary($userId, $periode);
 
                 $gajiPokok       = (float)($salaryData['gaji_pokok']  ?? 0);
-                $tunjangan       = (float)($salaryData['tunjangan']    ?? 0);
+                $baseTunjangan   = (float)($salaryData['tunjangan'] ?? 0);
+                $tunjanganAuto   = (float)$this->pegawaiTunjanganService->getTotalNominalByUser($userId);
+                $tunjangan       = $baseTunjangan + $tunjanganAuto;
                 $potonganAbsensi = (float)($attendanceSummary['total_potongan_absensi'] ?? 0);
+                $potonganPegawai = (float)$this->pegawaiPotonganService->getTotalNominalByUser($userId);
                 $potonganLain    = (float)($row['potongan_lain'] ?? 0);
                 $keterangan      = $row['keterangan'] ?? '';
 
@@ -58,6 +65,7 @@ class BulkCreatePenggajianCommand
                     gajiPokok: $gajiPokok,
                     tunjangan: $tunjangan,
                     potonganAbsensi: $potonganAbsensi,
+                    potonganPegawai: $potonganPegawai,
                     potonganLain: $potonganLain,
                     keterangan: $keterangan,
                     createdBy: $actorId,

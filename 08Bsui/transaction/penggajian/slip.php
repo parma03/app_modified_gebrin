@@ -40,7 +40,13 @@ if (!$penggajian) {
     exit;
 }
 
-$totalPotongan = $penggajian->getPotonganAbsensi() + $penggajian->getPotonganLain();
+$tunjanganPegawai = 0.0;
+if (!empty($tunjanganItems)) {
+    $tunjanganPegawai = array_sum(array_map(fn($item) => (float)$item['nominal'], $tunjanganItems));
+}
+$tunjanganIntegrasi = max(0.0, $penggajian->getTunjangan() - $tunjanganPegawai);
+
+$totalPotongan = $penggajian->getPotonganAbsensi() + $penggajian->getPotonganPegawai() + $penggajian->getPotonganLain();
 ?>
 
 <!DOCTYPE html>
@@ -176,9 +182,21 @@ $totalPotongan = $penggajian->getPotonganAbsensi() + $penggajian->getPotonganLai
                                     <td class="text-end"><?= rpG($penggajian->getGajiPokok()) ?></td>
                                 </tr>
                                 <tr>
-                                    <td>Tunjangan (Terintegrasi dari Golongan)</td>
-                                    <td class="text-end"><?= rpG($penggajian->getTunjangan()) ?></td>
+                                    <td>Tunjangan Integrasi Golongan/Jabatan</td>
+                                    <td class="text-end"><?= rpG($tunjanganIntegrasi) ?></td>
                                 </tr>
+                                <?php if (!empty($tunjanganItems)): ?>
+                                    <tr>
+                                        <td colspan="2" class="small text-muted">
+                                            <strong>Rincian Tunjangan Pegawai:</strong>
+                                            <div class="mt-2">
+                                                <?php foreach ($tunjanganItems as $item): ?>
+                                                    <div class="small text-success mb-1">• <?= htmlspecialchars($item['jenis_tunjangan']) ?>: <?= rpG((float)$item['nominal']) ?><?= $item['keterangan'] ? ' (' . htmlspecialchars($item['keterangan']) . ')' : '' ?></div>
+                                                <?php endforeach; ?>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                <?php endif; ?>
                                 <tr class="table-primary">
                                     <td><strong>Total Penghasilan Kotor</strong></td>
                                     <td class="text-end"><strong><?= rpG($penggajian->getGajiPokok() + $penggajian->getTunjangan()) ?></strong></td>
@@ -197,6 +215,22 @@ $totalPotongan = $penggajian->getPotonganAbsensi() + $penggajian->getPotonganLai
                                     <td style="width: 60%;">Potongan Absensi (Alpha, Izin, Sakit)</td>
                                     <td class="text-end text-danger"><?= rpG($penggajian->getPotonganAbsensi()) ?></td>
                                 </tr>
+                                <tr>
+                                    <td>Potongan Pegawai (Master Pegawai Potongan)</td>
+                                    <td class="text-end text-danger"><?= rpG($penggajian->getPotonganPegawai()) ?></td>
+                                </tr>
+                                <?php if (!empty($potonganItems)): ?>
+                                    <tr>
+                                        <td colspan="2" class="small text-muted">
+                                            <strong>Rincian Potongan Pegawai:</strong>
+                                            <div class="mt-2">
+                                                <?php foreach ($potonganItems as $item): ?>
+                                                    <div class="small text-danger mb-1">• <?= htmlspecialchars($item['jenis_potongan']) ?>: <?= rpG((float)$item['nominal']) ?><?= $item['keterangan'] ? ' (' . htmlspecialchars($item['keterangan']) . ')' : '' ?></div>
+                                                <?php endforeach; ?>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                <?php endif; ?>
                                 <tr>
                                     <td>Potongan Lain-lain</td>
                                     <td class="text-end text-danger"><?= rpG($penggajian->getPotonganLain()) ?></td>
