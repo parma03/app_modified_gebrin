@@ -28,7 +28,8 @@ class ProfileController
     public function update(): void
     {
         $this->requireAuth();
-        $id  = (int)$_SESSION['user']['id'];
+        $id      = (int)$_SESSION['user']['id'];
+        $current = $this->getByIdQuery->execute(new GetUserByIdRequest($id))->data;
         $req = new UpdateUserRequest(
             id: $id,
             nama: trim($_POST['nama'] ?? ''),
@@ -37,8 +38,8 @@ class ProfileController
             noTelp: trim($_POST['no_telp'] ?? ''),
             alamat: trim($_POST['alamat'] ?? ''),
             role: $_SESSION['user']['role'],
-            jabatanId: null,
-            gajiPokok: 0,
+            jabatanId: $current?->getJabatanId(),
+            gajiPokok: $current?->getGajiPokok() ?? 0,
             jenisKelamin: $_POST['jenis_kelamin'] ?? 'L',
             isActive: true,
             password: $_POST['password_baru'] ?? '',

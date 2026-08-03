@@ -15,7 +15,6 @@ class UpdateUserCommand
     {
         $entity = $this->service->getById($req->id);
         if (!$entity) return new UpdateUserResponse(false, 'User tidak ditemukan.');
-        $hashed = $req->password ? password_hash($req->password, PASSWORD_BCRYPT) : '';
         $entity->update(
             $req->nama,
             $req->email,
@@ -27,7 +26,7 @@ class UpdateUserCommand
             $req->gajiPokok,
             $req->jenisKelamin,
             $req->isActive,
-            $hashed,
+            $req->password,
             $req->userId
         );
         $this->service->save($entity);
