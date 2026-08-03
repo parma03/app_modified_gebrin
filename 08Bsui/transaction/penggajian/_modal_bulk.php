@@ -142,10 +142,13 @@
 
                                     <!-- Potongan Lain -->
                                     <td>
-                                        <input type="text"
+                                        <input type="number"
                                             class="form-control form-control-sm bulk-potlain"
                                             data-uid="<?= $uid ?>"
                                             placeholder="0"
+                                            min="0"
+                                            step="0.01"
+                                            inputmode="decimal"
                                             disabled>
                                     </td>
 

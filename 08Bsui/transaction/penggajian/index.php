@@ -332,7 +332,7 @@ $totalPotongan = array_sum(array_map(fn($p) => $p->getPotonganAbsensi() + $p->ge
                             <div class="input-group">
                                 <span class="input-group-text">Rp</span>
                                 <input type="number" name="tunjangan" id="editTunjangan" class="form-control"
-                                    min="0" step="0.01" oninput="hitungTotalEdit()">
+                                    min="0" step="0.01" inputmode="decimal" oninput="hitungTotalEdit()">
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -348,7 +348,7 @@ $totalPotongan = array_sum(array_map(fn($p) => $p->getPotonganAbsensi() + $p->ge
                             <div class="input-group">
                                 <span class="input-group-text">Rp</span>
                                 <input type="number" name="potongan_lain" id="editPotonganLain" class="form-control"
-                                    min="0" step="0.01" oninput="hitungTotalEdit()">
+                                    min="0" step="0.01" inputmode="decimal" oninput="hitungTotalEdit()">
                             </div>
                         </div>
                         <div class="col-md-6">

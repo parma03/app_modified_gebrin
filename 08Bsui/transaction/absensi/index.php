@@ -267,7 +267,7 @@ $totalAlpha     = count(array_filter($list, fn($a) => $a->getStatus() === 'alpha
                             <label class="form-label fw-semibold">Potongan Gaji</label>
                             <div class="input-group">
                                 <span class="input-group-text">Rp</span>
-                                <input type="number" name="potongan_gaji" id="editPotongan" class="form-control" min="0" step="0.01" value="0">
+                                <input type="number" name="potongan_gaji" id="editPotongan" class="form-control" min="0" step="0.01" inputmode="decimal" value="0">
                             </div>
                         </div>
                         <div class="mb-3">

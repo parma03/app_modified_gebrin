@@ -213,7 +213,7 @@ ob_start();
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Gaji Pokok (Rp) <span class="text-danger">*</span></label>
-                            <input type="number" name="gaji_pokok" class="form-control" placeholder="0" min="0" step="0.01" value="0" required>
+                            <input type="number" name="gaji_pokok" class="form-control" placeholder="0" min="0" step="0.01" inputmode="decimal" value="0" required>
                             <div class="form-text">Gaji pokok individu (bisa berbeda dengan golongan)</div>
                         </div>
                         <div class="col-md-6">
@@ -295,7 +295,7 @@ ob_start();
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Gaji Pokok (Rp)</label>
-                            <input type="number" name="gaji_pokok" id="editGajiPokok" class="form-control" min="0" step="0.01">
+                            <input type="number" name="gaji_pokok" id="editGajiPokok" class="form-control" min="0" step="0.01" inputmode="decimal">
                             <div class="form-text">Gaji pokok individu pegawai ini</div>
                         </div>
                         <div class="col-md-6">
